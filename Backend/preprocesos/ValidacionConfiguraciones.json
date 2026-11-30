@@ -1,0 +1,1899 @@
+{
+  "ASSAULT_un_eviscerator": {
+    "Unidad": "ASSAULT SQUAD",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Escuadra",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "ASSAULT SQUAD",
+      "Estado": "Completada",
+      "Motivo": null,
+      "InventarioInicial": {
+        "M1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M2": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M3": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M4": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "S1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        }
+      },
+      "InventarioFinal": {
+        "M1": {
+          "bolt pistol": 1,
+          "eviscerator": 1
+        },
+        "M2": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M3": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M4": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "S1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "M1",
+          "IndiceRegla": 3,
+          "Fuente": "Restricciones",
+          "IndiceAlternativa": 0,
+          "ReglaOriginal": "For every 5 models in this unit, 1 model’s Astartes chainsword can be replaced with 1 eviscerator.",
+          "AlternativaElegida": "1 eviscerator",
+          "Consumido": {
+            "astartes chainsword": 1
+          },
+          "Anadido": {
+            "eviscerator": 1
+          },
+          "InventarioTrasPaso": {
+            "bolt pistol": 1,
+            "eviscerator": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Solo reglas grupales interpretadas y cantidad de equipo; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "M1",
+        "Fuente": "Restricciones",
+        "IndiceRegla": 3,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 124,
+        "ReglaOriginal": "For every 5 models in this unit, 1 model’s Astartes chainsword can be replaced with 1 eviscerator.",
+        "AlternativaElegida": "1 eviscerator",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "ModeloEspecifico",
+        "CualquierCantidad",
+        "MaximoEnUnidad",
+        "PorCadaModelos",
+        "Elecciones compuestas de modelos específicos",
+        "Inventarios separados y límites dentro de la escuadra"
+      ],
+      "Limitaciones": [
+        "Sustituciones directas de This model no incluidas en este simulador",
+        "CantidadArmas y CadaArma no integradas en este simulador",
+        "Notas con asteriscos y reglas externas"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Escuadra no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "ASSAULT_dos_eviscerators_en_cinco": {
+    "Unidad": "ASSAULT SQUAD",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Escuadra",
+    "DictamenTecnico": "InconsistenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": "LimiteSuperado",
+    "Simulacion": {
+      "Unidad": "ASSAULT SQUAD",
+      "Estado": "Rechazada",
+      "Motivo": "LimiteSuperado",
+      "InventarioInicial": {
+        "M1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M2": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M3": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M4": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "S1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        }
+      },
+      "InventarioFinal": {
+        "M1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M2": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M3": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M4": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "S1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "M1",
+          "IndiceRegla": 3,
+          "Fuente": "Restricciones",
+          "IndiceAlternativa": 0,
+          "ReglaOriginal": "For every 5 models in this unit, 1 model’s Astartes chainsword can be replaced with 1 eviscerator.",
+          "AlternativaElegida": "1 eviscerator",
+          "Consumido": {
+            "astartes chainsword": 1
+          },
+          "Anadido": {
+            "eviscerator": 1
+          },
+          "InventarioTrasPaso": {
+            "bolt pistol": 1,
+            "eviscerator": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        },
+        {
+          "Paso": 2,
+          "Estado": "Rechazado",
+          "ModeloId": "M2",
+          "IndiceRegla": 3,
+          "Fuente": "Restricciones",
+          "Motivo": "LimiteSuperado"
+        }
+      ],
+      "ReversionAplicada": true,
+      "Alcance": "Solo reglas grupales interpretadas y cantidad de equipo; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "M1",
+        "Fuente": "Restricciones",
+        "IndiceRegla": 3,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 124,
+        "ReglaOriginal": "For every 5 models in this unit, 1 model’s Astartes chainsword can be replaced with 1 eviscerator.",
+        "AlternativaElegida": "1 eviscerator",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      },
+      {
+        "Paso": 2,
+        "EstadoPaso": "Rechazado",
+        "ModeloId": "M2",
+        "Fuente": "Restricciones",
+        "IndiceRegla": 3,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 124,
+        "ReglaOriginal": "For every 5 models in this unit, 1 model’s Astartes chainsword can be replaced with 1 eviscerator.",
+        "AlternativaElegida": null,
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": "LimiteSuperado"
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "ModeloEspecifico",
+        "CualquierCantidad",
+        "MaximoEnUnidad",
+        "PorCadaModelos",
+        "Elecciones compuestas de modelos específicos",
+        "Inventarios separados y límites dentro de la escuadra"
+      ],
+      "Limitaciones": [
+        "Sustituciones directas de This model no incluidas en este simulador",
+        "CantidadArmas y CadaArma no integradas en este simulador",
+        "Notas con asteriscos y reglas externas"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Escuadra no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "ASSAULT_sargento_escudo": {
+    "Unidad": "ASSAULT SQUAD",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Escuadra",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "ASSAULT SQUAD",
+      "Estado": "Completada",
+      "Motivo": null,
+      "InventarioInicial": {
+        "M1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M2": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M3": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M4": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "S1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        }
+      },
+      "InventarioFinal": {
+        "M1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M2": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M3": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M4": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "S1": {
+          "astartes chainsword": 1,
+          "astartes shield": 1,
+          "bolt pistol": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "S1",
+          "IndiceRegla": 0,
+          "Fuente": "Compuestas",
+          "IndiceAlternativa": 1,
+          "ReglaOriginal": "The Assault Sergeant can do one of the following:",
+          "AlternativaElegida": "Be equipped with 1 Astartes shield.",
+          "Consumido": {},
+          "Anadido": {
+            "astartes shield": 1
+          },
+          "InventarioTrasPaso": {
+            "astartes chainsword": 1,
+            "astartes shield": 1,
+            "bolt pistol": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Solo reglas grupales interpretadas y cantidad de equipo; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "S1",
+        "Fuente": "Compuestas",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 124,
+        "ReglaOriginal": "The Assault Sergeant can do one of the following:",
+        "AlternativaElegida": "Be equipped with 1 Astartes shield.",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "ModeloEspecifico",
+        "CualquierCantidad",
+        "MaximoEnUnidad",
+        "PorCadaModelos",
+        "Elecciones compuestas de modelos específicos",
+        "Inventarios separados y límites dentro de la escuadra"
+      ],
+      "Limitaciones": [
+        "Sustituciones directas de This model no incluidas en este simulador",
+        "CantidadArmas y CadaArma no integradas en este simulador",
+        "Notas con asteriscos y reglas externas"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Escuadra no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "RELIC_CONTEMPTOR_encadenada": {
+    "Unidad": "RELIC CONTEMPTOR DREADNOUGHT",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Modelo",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "RELIC CONTEMPTOR DREADNOUGHT",
+      "Estado": "Completada",
+      "InventarioInicial": {
+        "armoured feet": 1,
+        "heavy plasma cannons": 2
+      },
+      "InventarioFinal": {
+        "armoured feet": 1,
+        "dreadnought chainfist": 1,
+        "graviton blaster": 1,
+        "heavy plasma cannons": 1
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "Fuente": "Restricciones",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 7,
+          "ReglaOriginal": "Each of this model’s heavy plasma cannons can be replaced with one of the following:",
+          "AlternativaElegida": "1 Dreadnought chainfist and 1 combi-bolter",
+          "Consumido": {
+            "heavy plasma cannons": 1
+          },
+          "Anadido": {
+            "dreadnought chainfist": 1,
+            "combi-bolter": 1
+          },
+          "InventarioTrasPaso": {
+            "armoured feet": 1,
+            "combi-bolter": 1,
+            "dreadnought chainfist": 1,
+            "heavy plasma cannons": 1
+          }
+        },
+        {
+          "Paso": 2,
+          "Estado": "Aplicado",
+          "Fuente": "Restricciones",
+          "IndiceRegla": 1,
+          "IndiceAlternativa": 0,
+          "ReglaOriginal": "Each of this model’s combi-bolters can be replaced with one of the following:",
+          "AlternativaElegida": "1 graviton blaster",
+          "Consumido": {
+            "combi-bolter": 1
+          },
+          "Anadido": {
+            "graviton blaster": 1
+          },
+          "InventarioTrasPaso": {
+            "armoured feet": 1,
+            "dreadnought chainfist": 1,
+            "graviton blaster": 1,
+            "heavy plasma cannons": 1
+          }
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Solo sustituciones de This model; no valida legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": null,
+        "Fuente": "Restricciones",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 163,
+        "ReglaOriginal": "Each of this model’s heavy plasma cannons can be replaced with one of the following:",
+        "AlternativaElegida": "1 Dreadnought chainfist and 1 combi-bolter",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      },
+      {
+        "Paso": 2,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": null,
+        "Fuente": "Restricciones",
+        "IndiceRegla": 1,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 163,
+        "ReglaOriginal": "Each of this model’s combi-bolters can be replaced with one of the following:",
+        "AlternativaElegida": "1 graviton blaster",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones directas de This model",
+        "CantidadArmas",
+        "CadaArma",
+        "Dependencias por sustituciones anteriores del mismo modelo"
+      ],
+      "Limitaciones": [
+        "Reglas de escuadra y composición de varios modelos",
+        "Adiciones no soportadas por SimuladorSustituciones",
+        "Notas con asteriscos y reglas externas"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Modelo no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "KRATOS_dos_reglas": {
+    "Unidad": "KRATOS",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Modelo",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "KRATOS",
+      "Estado": "Completada",
+      "InventarioInicial": {
+        "armoured tracks": 1,
+        "autocannon": 1,
+        "heavy bolters": 4,
+        "kratos battle cannon": 1
+      },
+      "InventarioFinal": {
+        "armoured tracks": 1,
+        "autocannon": 3,
+        "kratos battle cannon": 1,
+        "volkite culverins": 2
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "Fuente": "Restricciones",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 0,
+          "ReglaOriginal": "2 of this model’s heavy bolters can be replaced with one of the following:",
+          "AlternativaElegida": "2 autocannons",
+          "Consumido": {
+            "heavy bolters": 2
+          },
+          "Anadido": {
+            "autocannon": 2
+          },
+          "InventarioTrasPaso": {
+            "armoured tracks": 1,
+            "autocannon": 3,
+            "heavy bolters": 2,
+            "kratos battle cannon": 1
+          }
+        },
+        {
+          "Paso": 2,
+          "Estado": "Aplicado",
+          "Fuente": "Restricciones",
+          "IndiceRegla": 1,
+          "IndiceAlternativa": 2,
+          "ReglaOriginal": "2 of this model’s heavy bolters can be replaced with one of the following:",
+          "AlternativaElegida": "2 volkite culverins",
+          "Consumido": {
+            "heavy bolters": 2
+          },
+          "Anadido": {
+            "volkite culverins": 2
+          },
+          "InventarioTrasPaso": {
+            "armoured tracks": 1,
+            "autocannon": 3,
+            "kratos battle cannon": 1,
+            "volkite culverins": 2
+          }
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Solo sustituciones de This model; no valida legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": null,
+        "Fuente": "Restricciones",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 159,
+        "ReglaOriginal": "2 of this model’s heavy bolters can be replaced with one of the following:",
+        "AlternativaElegida": "2 autocannons",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      },
+      {
+        "Paso": 2,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": null,
+        "Fuente": "Restricciones",
+        "IndiceRegla": 1,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 159,
+        "ReglaOriginal": "2 of this model’s heavy bolters can be replaced with one of the following:",
+        "AlternativaElegida": "2 volkite culverins",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones directas de This model",
+        "CantidadArmas",
+        "CadaArma",
+        "Dependencias por sustituciones anteriores del mismo modelo"
+      ],
+      "Limitaciones": [
+        "Reglas de escuadra y composición de varios modelos",
+        "Adiciones no soportadas por SimuladorSustituciones",
+        "Notas con asteriscos y reglas externas"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Modelo no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "UNIFICADO_KRATOS_mixto": {
+    "Unidad": "KRATOS",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Unificado",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "KRATOS",
+      "Estado": "Completada",
+      "Motivo": null,
+      "InventarioInicial": {
+        "K1": {
+          "armoured tracks": 1,
+          "autocannon": 1,
+          "heavy bolters": 4,
+          "kratos battle cannon": 1
+        }
+      },
+      "InventarioFinal": {
+        "K1": {
+          "armoured tracks": 1,
+          "autocannon": 3,
+          "heavy bolters": 2,
+          "melta blast-gun": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "K1",
+          "Fuente": "Opciones",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 0,
+          "ReglaOriginal": "This model’s Kratos battle cannon can be replaced with one of the following:",
+          "AlternativaElegida": "1 melta blast-gun",
+          "Consumido": {
+            "kratos battle cannon": 1
+          },
+          "Anadido": {
+            "melta blast-gun": 1
+          },
+          "InventarioTrasPaso": {
+            "armoured tracks": 1,
+            "autocannon": 1,
+            "heavy bolters": 4,
+            "melta blast-gun": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        },
+        {
+          "Paso": 2,
+          "Estado": "Aplicado",
+          "ModeloId": "K1",
+          "Fuente": "Restricciones",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 0,
+          "ReglaOriginal": "2 of this model’s heavy bolters can be replaced with one of the following:",
+          "AlternativaElegida": "2 autocannons",
+          "Consumido": {
+            "heavy bolters": 2
+          },
+          "Anadido": {
+            "autocannon": 2
+          },
+          "InventarioTrasPaso": {
+            "armoured tracks": 1,
+            "autocannon": 3,
+            "heavy bolters": 2,
+            "melta blast-gun": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Tres fuentes, inventarios por miniatura y reglas interpretadas; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "K1",
+        "Fuente": "Opciones",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 159,
+        "ReglaOriginal": "This model’s Kratos battle cannon can be replaced with one of the following:",
+        "AlternativaElegida": "1 melta blast-gun",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      },
+      {
+        "Paso": 2,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "K1",
+        "Fuente": "Restricciones",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 159,
+        "ReglaOriginal": "2 of this model’s heavy bolters can be replaced with one of the following:",
+        "AlternativaElegida": "2 autocannons",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones y adiciones explícitas de This model para unidades de una miniatura",
+        "CantidadArmas y CadaArma en el inventario por miniatura",
+        "ModeloEspecifico, CualquierCantidad, MaximoEnUnidad y PorCadaModelos",
+        "Elecciones compuestas, inventarios separados y reversión atómica",
+        "Dependencias entre fuentes de reglas de una misma configuración",
+        "Límites explícitos Maximum one per model vinculados a un equipo"
+      ],
+      "Limitaciones": [
+        "Solo desglosa notas que referencian perfiles externos; no verifica esos perfiles",
+        "Otras notas restrictivas, ambiguas y reglas pendientes o externas no están interpretadas",
+        "This model requiere una composición inequívoca de una sola miniatura",
+        "No certifica legalidad ni aplica todas las convenciones del juego"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Unificado no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "UNIFICADO_CONTEMPTOR_encadenada": {
+    "Unidad": "RELIC CONTEMPTOR DREADNOUGHT",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Unificado",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "RELIC CONTEMPTOR DREADNOUGHT",
+      "Estado": "Completada",
+      "Motivo": null,
+      "InventarioInicial": {
+        "C1": {
+          "armoured feet": 1,
+          "heavy plasma cannons": 2
+        }
+      },
+      "InventarioFinal": {
+        "C1": {
+          "armoured feet": 1,
+          "dreadnought chainfist": 1,
+          "graviton blaster": 1,
+          "heavy plasma cannons": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "C1",
+          "Fuente": "Restricciones",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 7,
+          "ReglaOriginal": "Each of this model’s heavy plasma cannons can be replaced with one of the following:",
+          "AlternativaElegida": "1 Dreadnought chainfist and 1 combi-bolter",
+          "Consumido": {
+            "heavy plasma cannons": 1
+          },
+          "Anadido": {
+            "dreadnought chainfist": 1,
+            "combi-bolter": 1
+          },
+          "InventarioTrasPaso": {
+            "armoured feet": 1,
+            "combi-bolter": 1,
+            "dreadnought chainfist": 1,
+            "heavy plasma cannons": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": null
+        },
+        {
+          "Paso": 2,
+          "Estado": "Aplicado",
+          "ModeloId": "C1",
+          "Fuente": "Restricciones",
+          "IndiceRegla": 1,
+          "IndiceAlternativa": 0,
+          "ReglaOriginal": "Each of this model’s combi-bolters can be replaced with one of the following:",
+          "AlternativaElegida": "1 graviton blaster",
+          "Consumido": {
+            "combi-bolter": 1
+          },
+          "Anadido": {
+            "graviton blaster": 1
+          },
+          "InventarioTrasPaso": {
+            "armoured feet": 1,
+            "dreadnought chainfist": 1,
+            "graviton blaster": 1,
+            "heavy plasma cannons": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": null
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Tres fuentes, inventarios por miniatura y reglas interpretadas; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "C1",
+        "Fuente": "Restricciones",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 163,
+        "ReglaOriginal": "Each of this model’s heavy plasma cannons can be replaced with one of the following:",
+        "AlternativaElegida": "1 Dreadnought chainfist and 1 combi-bolter",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      },
+      {
+        "Paso": 2,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "C1",
+        "Fuente": "Restricciones",
+        "IndiceRegla": 1,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 163,
+        "ReglaOriginal": "Each of this model’s combi-bolters can be replaced with one of the following:",
+        "AlternativaElegida": "1 graviton blaster",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones y adiciones explícitas de This model para unidades de una miniatura",
+        "CantidadArmas y CadaArma en el inventario por miniatura",
+        "ModeloEspecifico, CualquierCantidad, MaximoEnUnidad y PorCadaModelos",
+        "Elecciones compuestas, inventarios separados y reversión atómica",
+        "Dependencias entre fuentes de reglas de una misma configuración",
+        "Límites explícitos Maximum one per model vinculados a un equipo"
+      ],
+      "Limitaciones": [
+        "Solo desglosa notas que referencian perfiles externos; no verifica esos perfiles",
+        "Otras notas restrictivas, ambiguas y reglas pendientes o externas no están interpretadas",
+        "This model requiere una composición inequívoca de una sola miniatura",
+        "No certifica legalidad ni aplica todas las convenciones del juego"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Unificado no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "UNIFICADO_ASSAULT_mixto": {
+    "Unidad": "ASSAULT SQUAD",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Unificado",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "ASSAULT SQUAD",
+      "Estado": "Completada",
+      "Motivo": null,
+      "InventarioInicial": {
+        "M1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M2": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M3": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M4": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "S1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        }
+      },
+      "InventarioFinal": {
+        "M1": {
+          "bolt pistol": 1,
+          "eviscerator": 1
+        },
+        "M2": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M3": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M4": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "S1": {
+          "astartes chainsword": 1,
+          "astartes shield": 1,
+          "bolt pistol": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "S1",
+          "Fuente": "Compuestas",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 1,
+          "ReglaOriginal": "The Assault Sergeant can do one of the following:",
+          "AlternativaElegida": "Be equipped with 1 Astartes shield.",
+          "Consumido": {},
+          "Anadido": {
+            "astartes shield": 1
+          },
+          "InventarioTrasPaso": {
+            "astartes chainsword": 1,
+            "astartes shield": 1,
+            "bolt pistol": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        },
+        {
+          "Paso": 2,
+          "Estado": "Aplicado",
+          "ModeloId": "M1",
+          "Fuente": "Restricciones",
+          "IndiceRegla": 3,
+          "IndiceAlternativa": 0,
+          "ReglaOriginal": "For every 5 models in this unit, 1 model’s Astartes chainsword can be replaced with 1 eviscerator.",
+          "AlternativaElegida": "1 eviscerator",
+          "Consumido": {
+            "astartes chainsword": 1
+          },
+          "Anadido": {
+            "eviscerator": 1
+          },
+          "InventarioTrasPaso": {
+            "bolt pistol": 1,
+            "eviscerator": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Tres fuentes, inventarios por miniatura y reglas interpretadas; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "S1",
+        "Fuente": "Compuestas",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 124,
+        "ReglaOriginal": "The Assault Sergeant can do one of the following:",
+        "AlternativaElegida": "Be equipped with 1 Astartes shield.",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      },
+      {
+        "Paso": 2,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "M1",
+        "Fuente": "Restricciones",
+        "IndiceRegla": 3,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 124,
+        "ReglaOriginal": "For every 5 models in this unit, 1 model’s Astartes chainsword can be replaced with 1 eviscerator.",
+        "AlternativaElegida": "1 eviscerator",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones y adiciones explícitas de This model para unidades de una miniatura",
+        "CantidadArmas y CadaArma en el inventario por miniatura",
+        "ModeloEspecifico, CualquierCantidad, MaximoEnUnidad y PorCadaModelos",
+        "Elecciones compuestas, inventarios separados y reversión atómica",
+        "Dependencias entre fuentes de reglas de una misma configuración",
+        "Límites explícitos Maximum one per model vinculados a un equipo"
+      ],
+      "Limitaciones": [
+        "Solo desglosa notas que referencian perfiles externos; no verifica esos perfiles",
+        "Otras notas restrictivas, ambiguas y reglas pendientes o externas no están interpretadas",
+        "This model requiere una composición inequívoca de una sola miniatura",
+        "No certifica legalidad ni aplica todas las convenciones del juego"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Unificado no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "UNIFICADO_ASSAULT_conflicto": {
+    "Unidad": "ASSAULT SQUAD",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Unificado",
+    "DictamenTecnico": "InconsistenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": "OrigenInsuficiente",
+    "Simulacion": {
+      "Unidad": "ASSAULT SQUAD",
+      "Estado": "Rechazada",
+      "Motivo": "OrigenInsuficiente",
+      "InventarioInicial": {
+        "M1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M2": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M3": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M4": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "S1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        }
+      },
+      "InventarioFinal": {
+        "M1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M2": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M3": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "M4": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        },
+        "S1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "S1",
+          "Fuente": "Restricciones",
+          "IndiceRegla": 1,
+          "IndiceAlternativa": 0,
+          "ReglaOriginal": "The Assault Sergeant’s Astartes chainsword can be replaced with one of the following:",
+          "AlternativaElegida": "1 power fist",
+          "Consumido": {
+            "astartes chainsword": 1
+          },
+          "Anadido": {
+            "power fist": 1
+          },
+          "InventarioTrasPaso": {
+            "bolt pistol": 1,
+            "power fist": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 5
+        },
+        {
+          "Paso": 2,
+          "Estado": "Rechazado",
+          "ModeloId": "S1",
+          "Fuente": "Compuestas",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 0,
+          "Faltantes": {
+            "astartes chainsword": {
+              "Necesario": 1,
+              "Disponible": 0
+            }
+          },
+          "Motivo": "OrigenInsuficiente"
+        }
+      ],
+      "ReversionAplicada": true,
+      "Alcance": "Tres fuentes, inventarios por miniatura y reglas interpretadas; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "S1",
+        "Fuente": "Restricciones",
+        "IndiceRegla": 1,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 124,
+        "ReglaOriginal": "The Assault Sergeant’s Astartes chainsword can be replaced with one of the following:",
+        "AlternativaElegida": "1 power fist",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null
+      },
+      {
+        "Paso": 2,
+        "EstadoPaso": "Rechazado",
+        "ModeloId": "S1",
+        "Fuente": "Compuestas",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 124,
+        "ReglaOriginal": "The Assault Sergeant can do one of the following:",
+        "AlternativaElegida": "Replace its bolt pistol and Astartes chainsword with 1 twin lightning claws.",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": "OrigenInsuficiente"
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones y adiciones explícitas de This model para unidades de una miniatura",
+        "CantidadArmas y CadaArma en el inventario por miniatura",
+        "ModeloEspecifico, CualquierCantidad, MaximoEnUnidad y PorCadaModelos",
+        "Elecciones compuestas, inventarios separados y reversión atómica",
+        "Dependencias entre fuentes de reglas de una misma configuración",
+        "Límites explícitos Maximum one per model vinculados a un equipo"
+      ],
+      "Limitaciones": [
+        "Solo desglosa notas que referencian perfiles externos; no verifica esos perfiles",
+        "Otras notas restrictivas, ambiguas y reglas pendientes o externas no están interpretadas",
+        "This model requiere una composición inequívoca de una sola miniatura",
+        "No certifica legalidad ni aplica todas las convenciones del juego"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Unificado no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "UNIFICADO_DEIMOS_perfil_externo": {
+    "Unidad": "DEIMOS PREDATOR",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Unificado",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "DEIMOS PREDATOR",
+      "Estado": "Completada",
+      "Motivo": null,
+      "InventarioInicial": {
+        "D1": {
+          "armoured tracks": 1,
+          "plasma destroyer": 1
+        }
+      },
+      "InventarioFinal": {
+        "D1": {
+          "armoured tracks": 1,
+          "heavy flamers": 2,
+          "plasma destroyer": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "D1",
+          "Fuente": "Opciones",
+          "IndiceRegla": 1,
+          "IndiceAlternativa": 1,
+          "NotaEquipo": {
+            "Marcador": "*",
+            "Pagina": 70,
+            "TextoNota": "The profile for this weapon can be found on the Adeptus Astartes Legends Armoury card.",
+            "AlternativaOriginal": "2 heavy flamers*",
+            "DestinoParaInventario": "2 heavy flamers",
+            "Tipo": "ReferenciaPerfilArma",
+            "EstadoPerfil": "PerfilExternoNoVerificado"
+          },
+          "ReglaOriginal": "This model can be equipped with one of the following:",
+          "AlternativaElegida": "2 heavy flamers*",
+          "Consumido": {},
+          "Anadido": {
+            "heavy flamers": 2
+          },
+          "InventarioTrasPaso": {
+            "armoured tracks": 1,
+            "heavy flamers": 2,
+            "plasma destroyer": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Tres fuentes, inventarios por miniatura y reglas interpretadas; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "D1",
+        "Fuente": "Opciones",
+        "IndiceRegla": 1,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 70,
+        "ReglaOriginal": "This model can be equipped with one of the following:",
+        "AlternativaElegida": "2 heavy flamers*",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null,
+        "NotaEquipo": {
+          "Marcador": "*",
+          "Pagina": 70,
+          "TextoNota": "The profile for this weapon can be found on the Adeptus Astartes Legends Armoury card.",
+          "AlternativaOriginal": "2 heavy flamers*",
+          "DestinoParaInventario": "2 heavy flamers",
+          "Tipo": "ReferenciaPerfilArma",
+          "EstadoPerfil": "PerfilExternoNoVerificado"
+        }
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones y adiciones explícitas de This model para unidades de una miniatura",
+        "CantidadArmas y CadaArma en el inventario por miniatura",
+        "ModeloEspecifico, CualquierCantidad, MaximoEnUnidad y PorCadaModelos",
+        "Elecciones compuestas, inventarios separados y reversión atómica",
+        "Dependencias entre fuentes de reglas de una misma configuración",
+        "Límites explícitos Maximum one per model vinculados a un equipo"
+      ],
+      "Limitaciones": [
+        "Solo desglosa notas que referencian perfiles externos; no verifica esos perfiles",
+        "Otras notas restrictivas, ambiguas y reglas pendientes o externas no están interpretadas",
+        "This model requiere una composición inequívoca de una sola miniatura",
+        "No certifica legalidad ni aplica todas las convenciones del juego"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "PerfilExternoNoVerificado",
+        "Paso": 1,
+        "Pagina": 70,
+        "Detalle": "El arma figura en el inventario, pero falta verificar su perfil externo."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Unificado no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "UNIFICADO_KRATOS_perfil_regla_duplicada": {
+    "Unidad": "KRATOS",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Unificado",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "KRATOS",
+      "Estado": "Completada",
+      "Motivo": null,
+      "InventarioInicial": {
+        "K1": {
+          "armoured tracks": 1,
+          "autocannon": 1,
+          "heavy bolters": 4,
+          "kratos battle cannon": 1
+        }
+      },
+      "InventarioFinal": {
+        "K1": {
+          "armoured tracks": 1,
+          "autocannon": 1,
+          "heavy bolters": 2,
+          "kratos battle cannon": 1,
+          "lascannons": 2
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "K1",
+          "Fuente": "Restricciones",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 1,
+          "NotaEquipo": {
+            "Marcador": "*",
+            "Pagina": 159,
+            "TextoNota": "The profile for this weapon can be found on the Adeptus Astartes Legends Armoury card.",
+            "AlternativaOriginal": "2 lascannons*",
+            "DestinoParaInventario": "2 lascannons",
+            "Tipo": "ReferenciaPerfilArma",
+            "EstadoPerfil": "PerfilExternoNoVerificado"
+          },
+          "ReglaOriginal": "2 of this model’s heavy bolters can be replaced with one of the following:",
+          "AlternativaElegida": "2 lascannons*",
+          "Consumido": {
+            "heavy bolters": 2
+          },
+          "Anadido": {
+            "lascannons": 2
+          },
+          "InventarioTrasPaso": {
+            "armoured tracks": 1,
+            "autocannon": 1,
+            "heavy bolters": 2,
+            "kratos battle cannon": 1,
+            "lascannons": 2
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Tres fuentes, inventarios por miniatura y reglas interpretadas; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "K1",
+        "Fuente": "Restricciones",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 159,
+        "ReglaOriginal": "2 of this model’s heavy bolters can be replaced with one of the following:",
+        "AlternativaElegida": "2 lascannons*",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null,
+        "NotaEquipo": {
+          "Marcador": "*",
+          "Pagina": 159,
+          "TextoNota": "The profile for this weapon can be found on the Adeptus Astartes Legends Armoury card.",
+          "AlternativaOriginal": "2 lascannons*",
+          "DestinoParaInventario": "2 lascannons",
+          "Tipo": "ReferenciaPerfilArma",
+          "EstadoPerfil": "PerfilExternoNoVerificado"
+        }
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones y adiciones explícitas de This model para unidades de una miniatura",
+        "CantidadArmas y CadaArma en el inventario por miniatura",
+        "ModeloEspecifico, CualquierCantidad, MaximoEnUnidad y PorCadaModelos",
+        "Elecciones compuestas, inventarios separados y reversión atómica",
+        "Dependencias entre fuentes de reglas de una misma configuración",
+        "Límites explícitos Maximum one per model vinculados a un equipo"
+      ],
+      "Limitaciones": [
+        "Solo desglosa notas que referencian perfiles externos; no verifica esos perfiles",
+        "Otras notas restrictivas, ambiguas y reglas pendientes o externas no están interpretadas",
+        "This model requiere una composición inequívoca de una sola miniatura",
+        "No certifica legalidad ni aplica todas las convenciones del juego"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "PerfilExternoNoVerificado",
+        "Paso": 1,
+        "Pagina": 159,
+        "Detalle": "El arma figura en el inventario, pero falta verificar su perfil externo."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Unificado no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "UNIFICADO_CAPTAIN_perfil_doble": {
+    "Unidad": "CAPTAIN ON BIKE",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Unificado",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "CAPTAIN ON BIKE",
+      "Estado": "Completada",
+      "Motivo": null,
+      "InventarioInicial": {
+        "B1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1,
+          "twin boltgun": 1
+        }
+      },
+      "InventarioFinal": {
+        "B1": {
+          "astartes chainsword": 1,
+          "combi-weapon": 1,
+          "twin boltgun": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "B1",
+          "Fuente": "Opciones",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 0,
+          "NotaEquipo": {
+            "Marcador": "**",
+            "Pagina": 116,
+            "TextoNota": "The profile for this weapon can be found on the Adeptus Astartes Legends Armoury card.",
+            "AlternativaOriginal": "1 combi-weapon**",
+            "DestinoParaInventario": "1 combi-weapon",
+            "Tipo": "ReferenciaPerfilArma",
+            "EstadoPerfil": "PerfilExternoNoVerificado"
+          },
+          "ReglaOriginal": "This model’s bolt pistol can be replaced with one of the following:",
+          "AlternativaElegida": "1 combi-weapon**",
+          "Consumido": {
+            "bolt pistol": 1
+          },
+          "Anadido": {
+            "combi-weapon": 1
+          },
+          "InventarioTrasPaso": {
+            "astartes chainsword": 1,
+            "combi-weapon": 1,
+            "twin boltgun": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Tres fuentes, inventarios por miniatura y reglas interpretadas; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "B1",
+        "Fuente": "Opciones",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 116,
+        "ReglaOriginal": "This model’s bolt pistol can be replaced with one of the following:",
+        "AlternativaElegida": "1 combi-weapon**",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null,
+        "NotaEquipo": {
+          "Marcador": "**",
+          "Pagina": 116,
+          "TextoNota": "The profile for this weapon can be found on the Adeptus Astartes Legends Armoury card.",
+          "AlternativaOriginal": "1 combi-weapon**",
+          "DestinoParaInventario": "1 combi-weapon",
+          "Tipo": "ReferenciaPerfilArma",
+          "EstadoPerfil": "PerfilExternoNoVerificado"
+        }
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones y adiciones explícitas de This model para unidades de una miniatura",
+        "CantidadArmas y CadaArma en el inventario por miniatura",
+        "ModeloEspecifico, CualquierCantidad, MaximoEnUnidad y PorCadaModelos",
+        "Elecciones compuestas, inventarios separados y reversión atómica",
+        "Dependencias entre fuentes de reglas de una misma configuración",
+        "Límites explícitos Maximum one per model vinculados a un equipo"
+      ],
+      "Limitaciones": [
+        "Solo desglosa notas que referencian perfiles externos; no verifica esos perfiles",
+        "Otras notas restrictivas, ambiguas y reglas pendientes o externas no están interpretadas",
+        "This model requiere una composición inequívoca de una sola miniatura",
+        "No certifica legalidad ni aplica todas las convenciones del juego"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "PerfilExternoNoVerificado",
+        "Paso": 1,
+        "Pagina": 116,
+        "Detalle": "El arma figura en el inventario, pero falta verificar su perfil externo."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Unificado no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "UNIFICADO_CAPTAIN_limite_un_escudo": {
+    "Unidad": "CAPTAIN ON BIKE",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Unificado",
+    "DictamenTecnico": "CoherenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": null,
+    "Simulacion": {
+      "Unidad": "CAPTAIN ON BIKE",
+      "Estado": "Completada",
+      "Motivo": null,
+      "InventarioInicial": {
+        "B1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1,
+          "twin boltgun": 1
+        }
+      },
+      "InventarioFinal": {
+        "B1": {
+          "astartes chainsword": 1,
+          "relic shield": 1,
+          "twin boltgun": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "B1",
+          "Fuente": "Opciones",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 6,
+          "NotaEquipo": {
+            "Marcador": "*",
+            "Pagina": 116,
+            "TextoNota": "Maximum one per model.",
+            "AlternativaOriginal": "1 relic shield*",
+            "DestinoParaInventario": "1 relic shield",
+            "Tipo": "LimiteAdicional",
+            "EquipoLimitado": "relic shield",
+            "MaximoPorModelo": 1
+          },
+          "ReglaOriginal": "This model’s bolt pistol can be replaced with one of the following:",
+          "AlternativaElegida": "1 relic shield*",
+          "Consumido": {
+            "bolt pistol": 1
+          },
+          "Anadido": {
+            "relic shield": 1
+          },
+          "InventarioTrasPaso": {
+            "astartes chainsword": 1,
+            "relic shield": 1,
+            "twin boltgun": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        }
+      ],
+      "ReversionAplicada": false,
+      "Alcance": "Tres fuentes, inventarios por miniatura y reglas interpretadas; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "B1",
+        "Fuente": "Opciones",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 116,
+        "ReglaOriginal": "This model’s bolt pistol can be replaced with one of the following:",
+        "AlternativaElegida": "1 relic shield*",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null,
+        "NotaEquipo": {
+          "Marcador": "*",
+          "Pagina": 116,
+          "TextoNota": "Maximum one per model.",
+          "AlternativaOriginal": "1 relic shield*",
+          "DestinoParaInventario": "1 relic shield",
+          "Tipo": "LimiteAdicional",
+          "EquipoLimitado": "relic shield",
+          "MaximoPorModelo": 1
+        }
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones y adiciones explícitas de This model para unidades de una miniatura",
+        "CantidadArmas y CadaArma en el inventario por miniatura",
+        "ModeloEspecifico, CualquierCantidad, MaximoEnUnidad y PorCadaModelos",
+        "Elecciones compuestas, inventarios separados y reversión atómica",
+        "Dependencias entre fuentes de reglas de una misma configuración",
+        "Límites explícitos Maximum one per model vinculados a un equipo"
+      ],
+      "Limitaciones": [
+        "Solo desglosa notas que referencian perfiles externos; no verifica esos perfiles",
+        "Otras notas restrictivas, ambiguas y reglas pendientes o externas no están interpretadas",
+        "This model requiere una composición inequívoca de una sola miniatura",
+        "No certifica legalidad ni aplica todas las convenciones del juego"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "LimitePorModeloAplicado",
+        "Paso": 1,
+        "Equipo": "relic shield",
+        "Maximo": 1,
+        "Detalle": "Límite documentado aplicado al inventario de la miniatura; no certifica legalidad."
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Unificado no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  },
+  "UNIFICADO_CAPTAIN_limite_dos_escudos": {
+    "Unidad": "CAPTAIN ON BIKE",
+    "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+    "Modo": "Unificado",
+    "DictamenTecnico": "InconsistenteEnAlcance",
+    "CertificaLegalidad": false,
+    "Motivo": "LimiteAdicionalSuperado",
+    "Simulacion": {
+      "Unidad": "CAPTAIN ON BIKE",
+      "Estado": "Rechazada",
+      "Motivo": "LimiteAdicionalSuperado",
+      "InventarioInicial": {
+        "B1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1,
+          "twin boltgun": 1
+        }
+      },
+      "InventarioFinal": {
+        "B1": {
+          "astartes chainsword": 1,
+          "bolt pistol": 1,
+          "twin boltgun": 1
+        }
+      },
+      "Pasos": [
+        {
+          "Paso": 1,
+          "Estado": "Aplicado",
+          "ModeloId": "B1",
+          "Fuente": "Opciones",
+          "IndiceRegla": 0,
+          "IndiceAlternativa": 6,
+          "NotaEquipo": {
+            "Marcador": "*",
+            "Pagina": 116,
+            "TextoNota": "Maximum one per model.",
+            "AlternativaOriginal": "1 relic shield*",
+            "DestinoParaInventario": "1 relic shield",
+            "Tipo": "LimiteAdicional",
+            "EquipoLimitado": "relic shield",
+            "MaximoPorModelo": 1
+          },
+          "ReglaOriginal": "This model’s bolt pistol can be replaced with one of the following:",
+          "AlternativaElegida": "1 relic shield*",
+          "Consumido": {
+            "bolt pistol": 1
+          },
+          "Anadido": {
+            "relic shield": 1
+          },
+          "InventarioTrasPaso": {
+            "astartes chainsword": 1,
+            "relic shield": 1,
+            "twin boltgun": 1
+          },
+          "UsosReglaEnUnidad": 1,
+          "LimiteReglaEnUnidad": 1
+        },
+        {
+          "Paso": 2,
+          "Estado": "Rechazado",
+          "ModeloId": "B1",
+          "Fuente": "Opciones",
+          "IndiceRegla": 1,
+          "IndiceAlternativa": 0,
+          "NotaEquipo": {
+            "Marcador": "*",
+            "Pagina": 116,
+            "TextoNota": "Maximum one per model.",
+            "AlternativaOriginal": "1 close combat weapon and 1 relic shield*",
+            "DestinoParaInventario": "1 close combat weapon and 1 relic shield",
+            "Tipo": "LimiteAdicional",
+            "EquipoLimitado": "relic shield",
+            "MaximoPorModelo": 1
+          },
+          "LimiteAdicional": {
+            "Equipo": "relic shield",
+            "MaximoPorModelo": 1,
+            "CantidadResultante": 2,
+            "ModeloId": "B1"
+          },
+          "Motivo": "LimiteAdicionalSuperado"
+        }
+      ],
+      "ReversionAplicada": true,
+      "Alcance": "Tres fuentes, inventarios por miniatura y reglas interpretadas; no certifica legalidad"
+    },
+    "Evidencias": [
+      {
+        "Paso": 1,
+        "EstadoPaso": "Aplicado",
+        "ModeloId": "B1",
+        "Fuente": "Opciones",
+        "IndiceRegla": 0,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 116,
+        "ReglaOriginal": "This model’s bolt pistol can be replaced with one of the following:",
+        "AlternativaElegida": "1 relic shield*",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": null,
+        "NotaEquipo": {
+          "Marcador": "*",
+          "Pagina": 116,
+          "TextoNota": "Maximum one per model.",
+          "AlternativaOriginal": "1 relic shield*",
+          "DestinoParaInventario": "1 relic shield",
+          "Tipo": "LimiteAdicional",
+          "EquipoLimitado": "relic shield",
+          "MaximoPorModelo": 1
+        }
+      },
+      {
+        "Paso": 2,
+        "EstadoPaso": "Rechazado",
+        "ModeloId": "B1",
+        "Fuente": "Opciones",
+        "IndiceRegla": 1,
+        "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+        "Pagina": 116,
+        "ReglaOriginal": "This model’s Astartes chainsword can be replaced with one of the following:",
+        "AlternativaElegida": "1 close combat weapon and 1 relic shield*",
+        "Trazabilidad": "VinculadaAExtraccion",
+        "Motivo": "LimiteAdicionalSuperado",
+        "NotaEquipo": {
+          "Marcador": "*",
+          "Pagina": 116,
+          "TextoNota": "Maximum one per model.",
+          "AlternativaOriginal": "1 close combat weapon and 1 relic shield*",
+          "DestinoParaInventario": "1 close combat weapon and 1 relic shield",
+          "Tipo": "LimiteAdicional",
+          "EquipoLimitado": "relic shield",
+          "MaximoPorModelo": 1
+        },
+        "LimiteAdicional": {
+          "Equipo": "relic shield",
+          "MaximoPorModelo": 1,
+          "CantidadResultante": 2,
+          "ModeloId": "B1"
+        }
+      }
+    ],
+    "Cobertura": {
+      "FamiliasEvaluables": [
+        "Sustituciones y adiciones explícitas de This model para unidades de una miniatura",
+        "CantidadArmas y CadaArma en el inventario por miniatura",
+        "ModeloEspecifico, CualquierCantidad, MaximoEnUnidad y PorCadaModelos",
+        "Elecciones compuestas, inventarios separados y reversión atómica",
+        "Dependencias entre fuentes de reglas de una misma configuración",
+        "Límites explícitos Maximum one per model vinculados a un equipo"
+      ],
+      "Limitaciones": [
+        "Solo desglosa notas que referencian perfiles externos; no verifica esos perfiles",
+        "Otras notas restrictivas, ambiguas y reglas pendientes o externas no están interpretadas",
+        "This model requiere una composición inequívoca de una sola miniatura",
+        "No certifica legalidad ni aplica todas las convenciones del juego"
+      ],
+      "ReglasPendientesEnFicha": 0
+    },
+    "Avisos": [
+      {
+        "Codigo": "FichaLegends",
+        "Detalle": "La ficha está marcada Legends; el simulador no verifica el formato de juego."
+      },
+      {
+        "Codigo": "LimitePorModeloAplicado",
+        "Paso": 1,
+        "Equipo": "relic shield",
+        "Maximo": 1,
+        "Detalle": "Límite documentado aplicado al inventario de la miniatura; no certifica legalidad."
+      },
+      {
+        "Codigo": "LimitePorModeloAplicado",
+        "Paso": 2,
+        "Equipo": "relic shield",
+        "Maximo": 1,
+        "Detalle": "Límite documentado aplicado al inventario de la miniatura; no certifica legalidad."
+      },
+      {
+        "Codigo": "LimiteAdicionalSuperado",
+        "Paso": 2,
+        "Equipo": "relic shield",
+        "MaximoPorModelo": 1,
+        "CantidadResultante": 2,
+        "ModeloId": "B1"
+      },
+      {
+        "Codigo": "CoberturaParcial",
+        "Detalle": "El modo Unificado no cubre todas las reglas de la ficha ni del juego."
+      }
+    ]
+  }
+}

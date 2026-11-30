@@ -1,0 +1,82 @@
+{
+  "Resumen": {
+    "CasosDocumentados": 4,
+    "PropuestasEnVista": 4,
+    "CasosSinAplicar": 0,
+    "FuenteOriginalIntacta": true,
+    "EsInterpretacionOficial": false,
+    "CertificaLegalidad": false
+  },
+  "Casos": [
+    {
+      "Id": "EV-VANGUARD-120",
+      "Unidad": "VANGUARD VETERAN SQUAD",
+      "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+      "Pagina": 120,
+      "IndiceDeclaracion": 0,
+      "ReglaOriginal": "Any number of models can each have their bolt pistol replaced one of the following:",
+      "TextoInterpretativo": "Any number of models can each have their bolt pistol replaced with one of the following:",
+      "AlternativasOriginales": [
+        "1 storm shield",
+        "1 grav-pistol",
+        "1 hand flamer",
+        "1 inferno pistol",
+        "1 plasma pistol"
+      ],
+      "FuentePropuesta": "Restricciones",
+      "Motivo": "Falta 'with' antes de 'one of the following'.",
+      "Estado": "PropuestaEnVista",
+      "IndiceReglaPropuesta": 0,
+      "CertificaLegalidad": false
+    },
+    {
+      "Id": "EV-RELIC-132",
+      "Unidad": "RELIC TERMINATOR SQUAD",
+      "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+      "Pagina": 132,
+      "IndiceDeclaracion": 4,
+      "ReglaOriginal": "Any number of models can each have their power fist replaced with one 1 chainfist.",
+      "TextoInterpretativo": "Any number of models can each have their power fist replaced with 1 chainfist.",
+      "AlternativasOriginales": [],
+      "FuentePropuesta": "Restricciones",
+      "Motivo": "Contiene los cuantificadores duplicados 'one 1'.",
+      "Estado": "PropuestaEnVista",
+      "IndiceReglaPropuesta": 5,
+      "CertificaLegalidad": false
+    },
+    {
+      "Id": "EV-MASTODON-211",
+      "Unidad": "MASTODON",
+      "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+      "Pagina": 211,
+      "IndiceDeclaracion": 1,
+      "ReglaOriginal": "This model’s 2 lascannons can be replaced with on of the following:",
+      "TextoInterpretativo": "This model’s 2 lascannons can be replaced with one of the following:",
+      "AlternativasOriginales": [
+        "2 heavy bolters",
+        "2 heavy flamers",
+        "2 volkite culverins"
+      ],
+      "FuentePropuesta": "Opciones",
+      "Motivo": "El encabezado dice 'on of', no 'one of'. No se toca 'volite' en otra regla.",
+      "Estado": "PropuestaEnVista",
+      "IndiceReglaPropuesta": 1,
+      "CertificaLegalidad": false
+    },
+    {
+      "Id": "EV-TARANTULA-215",
+      "Unidad": "TARANTULA SENTRY BATTERY",
+      "Documento": "eng_08-06_warhammer40000_faction_pack_space-marines-nd2ezs5yzn-wxe2nf2ckk.pdf",
+      "Pagina": 215,
+      "IndiceDeclaracion": 0,
+      "ReglaOriginal": "This model’s twin heavy bolter replaced with 1 twin lascannon.",
+      "TextoInterpretativo": "This model’s twin heavy bolter can be replaced with 1 twin lascannon.",
+      "AlternativasOriginales": [],
+      "FuentePropuesta": "Opciones",
+      "Motivo": "Falta la expresión 'can be' antes de 'replaced'.",
+      "Estado": "PropuestaEnVista",
+      "IndiceReglaPropuesta": 0,
+      "CertificaLegalidad": false
+    }
+  ]
+}
