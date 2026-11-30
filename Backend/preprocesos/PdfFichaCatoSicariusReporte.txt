@@ -1,0 +1,77 @@
+=== DIMENSIONES ===
+Ancho: 538.58
+Alto: 357.17
+
+=== TEXTO ORIGINAL ===
+LEADER
+This model can be attached to the following units: Victrix Honour Guard 
+You can attach this model to the above unit even if a Marneus Calgar unit has already been attached 
+to it. If you do, and that Bodyguard unit is destroyed, the Leader units attached to it become separate 
+units, with their original Starting Strengths.
+UNIT COMPOSITION
+	■1 Cato Sicarius – Epic Hero
+This model is equipped with: 1 artisan plasma pistol; 1 
+Talassarian tempest blade.
+CATO SICARIUS
+A noble scion of Talassar, Cato Sicarius is amongst the most 
+accomplished of the Ultramarines champions. As Captain of the Victrix 
+Honour Guard, Sicarius demonstrates superior swordsmanship and is 
+a true master of the lightning assault, deploying his warriors with a 
+decisiveness and speed born of absolute confidence.
+KEYWORDS: Infantry, Character, Epic Hero, Imperium, Tacticus, Captain, 
+Cato, Sicarius
+FACTION KEYWORDS: 
+Adeptus Astartes, Ultramarines
+
+=== BLOQUES CON COORDENADAS ===
+Bloque 0 | X=36.9 Y=106.6
+LEADER
+
+
+Bloque 1 | X=36.9 Y=121.2
+This model can be attached to the following units: Victrix Honour Guard 
+
+
+Bloque 2 | X=36.9 Y=133.9
+You can attach this model to the above unit even if a Marneus Calgar unit has already been attached 
+to it. If you do, and that Bodyguard unit is destroyed, the Leader units attached to it become separate 
+units, with their original Starting Strengths.
+
+
+Bloque 3 | X=340.0 Y=106.6
+UNIT COMPOSITION
+
+
+Bloque 4 | X=340.0 Y=122.0
+	■1 Cato Sicarius – Epic Hero
+
+
+Bloque 5 | X=340.0 Y=135.3
+This model is equipped with: 1 artisan plasma pistol; 1 
+Talassarian tempest blade.
+
+
+Bloque 6 | X=14.2 Y=15.5
+CATO SICARIUS
+
+
+Bloque 7 | X=14.2 Y=34.8
+A noble scion of Talassar, Cato Sicarius is amongst the most 
+accomplished of the Ultramarines champions. As Captain of the Victrix 
+Honour Guard, Sicarius demonstrates superior swordsmanship and is 
+a true master of the lightning assault, deploying his warriors with a 
+decisiveness and speed born of absolute confidence.
+
+
+Bloque 8 | X=31.5 Y=319.2
+KEYWORDS: Infantry, Character, Epic Hero, Imperium, Tacticus, Captain, 
+
+
+Bloque 9 | X=71.5 Y=328.2
+Cato, Sicarius
+
+
+Bloque 10 | X=355.4 Y=319.2
+FACTION KEYWORDS: 
+Adeptus Astartes, Ultramarines
+

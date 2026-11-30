@@ -1,0 +1,466 @@
+{
+  "Esquema": "wh40k.banco.recuperacion.v1",
+  "Descripcion": "Banco de 26 preguntas basado en anclas textuales verificables de los 7 PDF; no certifica vigencia ni legalidad.",
+  "Politica": "Los casos de eventos, puntos históricos y campeonato exigen ámbito explicito; los multi-documento requieren todas las evidencias.",
+  "Casos": [
+    {
+      "id": "CORE_01_COHERENCIA",
+      "pregunta_es": "¿Qué distancias deben mantener las miniaturas para conservar coherencia de unidad?",
+      "consulta_en": "unit coherency models within horizontal vertical distance rules",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 14,
+          "anclas": [
+            "COHERENCY 03.03",
+            "Within 2"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Cada modelo debe estar a 2 pulgadas horizontales y 5 verticales de al menos otro modelo de su unidad; y a 9 pulgadas horizontales y 5 verticales de todos los demás."
+    },
+    {
+      "id": "CORE_02_BATTLESHOCK",
+      "pregunta_es": "¿Qué restricciones tiene una unidad afectada por battle-shock?",
+      "consulta_en": "battle-shocked unit cannot use stratagems actions objective control",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 9,
+          "anclas": [
+            "BATTLE-SHOCK ROLLS 01.07",
+            "cannot target that unit"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Si falla la prueba, la unidad queda battle-shocked: su OC es «-», no puede ser objetivo de estratagemas de su controlador y no puede iniciar ni completar acciones."
+    },
+    {
+      "id": "CORE_03_ROTACION",
+      "pregunta_es": "¿Rotar una miniatura cuenta para la distancia recorrida?",
+      "consulta_en": "rotating a model does not count towards distance moved",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 12,
+          "anclas": [
+            "ROTATING A MODEL",
+            "does not count towards the distance"
+          ]
+        }
+      ],
+      "respuesta_referencia": "No. Rotar una miniatura alrededor del centro de su base no cuenta para la distancia recorrida."
+    },
+    {
+      "id": "CORE_04_ESTRATAGEMAS",
+      "pregunta_es": "¿Cuántas veces puedo usar la misma estratagema durante una fase?",
+      "consulta_en": "same stratagem more than once in the same phase restrictions",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 54,
+          "anclas": [
+            "USING STRATAGEMS 15.01",
+            "cannot use the same stratagem more than once"
+          ]
+        }
+      ],
+      "respuesta_referencia": "En general, cada jugador no puede usar la misma estratagema más de una vez en la misma fase."
+    },
+    {
+      "id": "BT_01_OC",
+      "pregunta_es": "¿Qué bonificación de control de objetivos reciben los Sword Brethren en Marshal’s Household?",
+      "consulta_en": "faith fuelled resolve sword brethren squad +1 OC Marshal household",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_08-06_warhammer40000_faction_pack_black_templars-3rhveur6zi-dsptpcxpkh.pdf",
+          "pagina": 2,
+          "anclas": [
+            "FAITH-FUELLED RESOLVE",
+            "units have +1 OC"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Las unidades amigas SWORD BRETHREN SQUAD reciben +1 al Control de Objetivos (OC)."
+    },
+    {
+      "id": "BT_02_MONSTRUOS",
+      "pregunta_es": "¿Qué bonificación otorga Slayers of Abominations al atacar monstruos o vehículos?",
+      "consulta_en": "Slayers of Abominations monster vehicle melee attacks +2 strength",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_08-06_warhammer40000_faction_pack_black_templars-3rhveur6zi-dsptpcxpkh.pdf",
+          "pagina": 2,
+          "anclas": [
+            "SLAYERS OF ABOMINATIONS",
+            "have +2 S"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Sus ataques cuerpo a cuerpo dirigidos a una unidad MONSTER o VEHICLE obtienen +2 a Fuerza."
+    },
+    {
+      "id": "BT_03_BLADE",
+      "pregunta_es": "¿Cuántas heridas mortales como máximo puede causar Blade of Detestation?",
+      "consulta_en": "Blade of Detestation maximum of 6 mortal wounds",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_08-06_warhammer40000_faction_pack_black_templars-3rhveur6zi-dsptpcxpkh.pdf",
+          "pagina": 2,
+          "anclas": [
+            "BLADE OF DETESTATION",
+            "maximum of 6 mortal wounds"
+          ]
+        }
+      ],
+      "respuesta_referencia": "La estratagema inflige heridas mortales por resultados de 4+, hasta un máximo de seis heridas mortales."
+    },
+    {
+      "id": "BT_04_PSYKER",
+      "pregunta_es": "¿Qué efecto tiene el voto Abhor the Witch al atacar a un Psyker?",
+      "consulta_en": "Abhor the Witch Destroy the Witch Templar Vow PSYKER Precision",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_08-06_warhammer40000_faction_pack_black_templars-3rhveur6zi-dsptpcxpkh.pdf",
+          "pagina": 5,
+          "anclas": [
+            "Abhor the Witch, Destroy the Witch Templar Vow",
+            "PSYKER unit have [PRECISION]"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Los ataques cuerpo a cuerpo de la unidad contra una unidad PSYKER reciben [PRECISION]."
+    },
+    {
+      "id": "SM_01_DOCTRINAS",
+      "pregunta_es": "¿En cuántas fases de mando puedo elegir una doctrina de combate con Mastered Doctrines?",
+      "consulta_en": "Mastered Doctrines up to three Command phases select combat doctrine",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 2,
+          "anclas": [
+            "MASTERED DOCTRINES",
+            "At the start of up to three"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Al comienzo de hasta tres fases de mando propias se puede elegir una doctrina de combate, respetando las condiciones indicadas en Mastered Doctrines."
+    },
+    {
+      "id": "SM_02_ARMADURA",
+      "pregunta_es": "¿Qué salvación y Feel No Pain concede Armour of Antoninus?",
+      "consulta_en": "Armour of Antoninus Save 2+ Feel No Pain 5+",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 2,
+          "anclas": [
+            "ARMOUR OF ANTONINUS",
+            "Feel No Pain 5+"
+          ]
+        }
+      ],
+      "respuesta_referencia": "El portador tiene característica de salvación 2+ y la habilidad Feel No Pain 5+."
+    },
+    {
+      "id": "SM_03_TECHMARINE",
+      "pregunta_es": "¿Cuál es el equipamiento inicial del Techmarine on Bike?",
+      "consulta_en": "Techmarine on Bike is equipped with bolt pistol twin boltgun Omnissian power axe",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 91,
+          "anclas": [
+            "Techmarine on Bike",
+            "bolt pistol; twin boltgun"
+          ]
+        }
+      ],
+      "respuesta_referencia": "El equipamiento inicial indicado es bolt pistol, twin boltgun y Omnissian power axe."
+    },
+    {
+      "id": "SM_04_CORRECCION",
+      "pregunta_es": "¿Qué modificación indica el Faction Pack de Space Marines para Suppression Strafing?",
+      "consulta_en": "Orbital Assault Force Suppression Strafing Effect change subtract 1 Battle-shock test",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 1,
+          "anclas": [
+            "Suppression Strafing",
+            "subtract 1 from that test"
+          ]
+        }
+      ],
+      "respuesta_referencia": "El cambio a Suppression Strafing obliga a efectuar una prueba de Battle-shock con -1 y, si falla, la unidad queda suprimida y sufre -1 a los Hit rolls según la redacción del documento."
+    },
+    {
+      "id": "EV_01_DISPOSICION",
+      "pregunta_es": "En el Event Companion, ¿qué se registra en la lista de ejército al organizar un evento?",
+      "consulta_en": "event companion muster armies select one Force Disposition card record roster",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+          "pagina": 1,
+          "anclas": [
+            "MUSTER ARMIES",
+            "Force Disposition card"
+          ]
+        }
+      ],
+      "respuesta_referencia": "En los eventos, después de formar el ejército, se selecciona una carta Force Disposition disponible y se registra en la lista."
+    },
+    {
+      "id": "EV_02_LAYOUT",
+      "pregunta_es": "Según el Event Companion, ¿qué alternativas de disposición del campo de batalla existen?",
+      "consulta_en": "event companion determine layout A B C recommended layouts primary missions",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+          "pagina": 1,
+          "anclas": [
+            "DETERMINE A LAYOUT",
+            "labelled A, B and C"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Cada combinación de misiones primarias tiene tres disposiciones recomendadas: A, B y C."
+    },
+    {
+      "id": "EV_03_PRIMER_TURNO",
+      "pregunta_es": "En el reglamento de eventos, ¿cómo se determina quién juega primero?",
+      "consulta_en": "event companion determine first turn roll off winner takes first turn",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+          "pagina": 2,
+          "anclas": [
+            "DETERMINE FIRST TURN",
+            "winner takes the first turn"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Se hace un desempate mediante una tirada (roll off); el ganador juega primero."
+    },
+    {
+      "id": "HIST_01_SISTERS",
+      "pregunta_es": "En el Munitorum de marzo de 2025, ¿cuántos puntos tenía Battle Sisters Squad de 10 miniaturas?",
+      "consulta_en": "Munitorum 2025 Adepta Sororitas Battle Sisters Squad 10 models 105 pts",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_warhammer40000_munitorum_field_manual_march_2025-ueydgt3lgg-pw7d5pv486.pdf",
+          "pagina": 2,
+          "anclas": [
+            "Battle Sisters Squad",
+            "10 models 105 pts"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Según la tabla histórica del Munitorum de marzo de 2025, 10 Battle Sisters Squad tenían un coste de 105 puntos. No es un precio actual certificado."
+    },
+    {
+      "id": "HIST_02_ARCO",
+      "pregunta_es": "¿Cuántos puntos tenían 3 Arco-flagellants según el manual de marzo de 2025?",
+      "consulta_en": "Munitorum March 2025 Arco-flagellants 3 models 45 pts",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_warhammer40000_munitorum_field_manual_march_2025-ueydgt3lgg-pw7d5pv486.pdf",
+          "pagina": 2,
+          "anclas": [
+            "Arco-flagellants",
+            "3 models 45 pts"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Según el Munitorum histórico de marzo de 2025, 3 Arco-flagellants tenían un coste de 45 puntos. No es un precio actual certificado."
+    },
+    {
+      "id": "HIST_03_AGGRESSOR",
+      "pregunta_es": "¿Cuántos puntos costaban tres Aggressor Squad en el Munitorum 2025?",
+      "consulta_en": "Munitorum March 2025 Codex Space Marines Aggressor Squad 3 models 120 pts",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_warhammer40000_munitorum_field_manual_march_2025-ueydgt3lgg-pw7d5pv486.pdf",
+          "pagina": 31,
+          "anclas": [
+            "Aggressor Squad",
+            "3 models 120 pts"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Según el Munitorum histórico de marzo de 2025, 3 Aggressor Squad tenían un coste de 120 puntos. No es un precio actual certificado."
+    },
+    {
+      "id": "UPD_01_REPETIR",
+      "pregunta_es": "¿Qué condición establece la actualización universal para repetir una estratagema si una regla lo permite?",
+      "consulta_en": "universal update more than once per phase turn name of stratagem must be specified",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf",
+          "pagina": 1,
+          "anclas": [
+            "MORE THAN ONCE PER PHASE/TURN",
+            "name of the stratagem is specified"
+          ]
+        }
+      ],
+      "respuesta_referencia": "La parte de la regla que permite volver a usar una estratagema en la misma fase solo funciona si la regla especifica el nombre de la estratagema."
+    },
+    {
+      "id": "UPD_02_REVIVIR",
+      "pregunta_es": "¿Cuántas veces se puede utilizar la estratagema que añade una unidad idéntica a una destruida?",
+      "consulta_en": "universal rules update stratagems add new units identical destroyed unit once per battle",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf",
+          "pagina": 1,
+          "anclas": [
+            "STRATAGEMS THAT ADD NEW UNITS TO YOUR ARMY",
+            "once per battle"
+          ]
+        }
+      ],
+      "respuesta_referencia": "La actualización añade la restricción de que esa estratagema solo puede usarse una vez por batalla."
+    },
+    {
+      "id": "UPD_03_TRANSPORTE",
+      "pregunta_es": "Si una unidad desembarca de un transporte que movió normalmente y puede cargar, ¿qué tipo de movimiento usa?",
+      "consulta_en": "universal rules updates charge after disembarking transport normal move assault disembark move",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf",
+          "pagina": 1,
+          "anclas": [
+            "MOVE TYPES FOR DISEMBARKING UNITS",
+            "assault disembark move"
+          ]
+        }
+      ],
+      "respuesta_referencia": "La unidad hace un assault disembark move (18.06), en vez del movimiento normal de desembarco, bajo la condición descrita."
+    },
+    {
+      "id": "WCW_01_REVIVIDO",
+      "pregunta_es": "Según la FAQ del mundial 2026, ¿un personaje revivido como unidad nueva conserva while leading?",
+      "consulta_en": "World Championships 2026 revived CHARACTER new unit while leading abilities still work",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "Pdfs/wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
+          "pagina": 1,
+          "anclas": [
+            "revived CHARACTER model",
+            "A: No."
+          ]
+        }
+      ],
+      "respuesta_referencia": "La FAQ específica del campeonato mundial 2026 responde que no funcionan las habilidades «while leading» de un CHARACTER revivido como nueva unidad."
+    },
+    {
+      "id": "WCW_02_PALABRAS",
+      "pregunta_es": "En la FAQ del mundial 2026, ¿los keywords de una miniatura fight on death siguen aplicando hasta retirarla?",
+      "consulta_en": "World Championships 2026 fight on death keywords still apply removed battlefield",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "Pdfs/wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
+          "pagina": 1,
+          "anclas": [
+            "keywords still apply",
+            "A: Yes."
+          ]
+        }
+      ],
+      "respuesta_referencia": "Sí. En la FAQ específica del campeonato 2026 los keywords de esa miniatura siguen aplicando hasta retirarla del campo de batalla."
+    },
+    {
+      "id": "WCW_03_OCULTA",
+      "pregunta_es": "Según la actualización del mundial 2026, ¿una unidad que se selecciona para disparar pero no ataca sigue oculta?",
+      "consulta_en": "World Championships 2026 select unit shoot makes no attacks still hidden",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "Pdfs/wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
+          "pagina": 1,
+          "anclas": [
+            "unit makes no attacks",
+            "still hidden"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Sí, la FAQ del campeonato 2026 indica que permanece oculta aunque no haga ataques."
+    },
+    {
+      "id": "MULTI_01_ESTRATAGEMAS",
+      "pregunta_es": "¿Cuál es el límite general para repetir una estratagema por fase y qué aclara la actualización universal sobre las excepciones?",
+      "consulta_en": "core rules same stratagem once per phase and universal rules update name specified exception",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 54,
+          "anclas": [
+            "USING STRATAGEMS 15.01",
+            "cannot use the same stratagem more than once"
+          ]
+        },
+        {
+          "documento": "Pdfs/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf",
+          "pagina": 1,
+          "anclas": [
+            "MORE THAN ONCE PER PHASE/TURN",
+            "name of the stratagem is specified"
+          ]
+        }
+      ],
+      "respuesta_referencia": "La regla general limita el uso de una misma estratagema a una vez por fase; la actualización universal aclara que ciertas excepciones necesitan nombrar explícitamente la estratagema."
+    },
+    {
+      "id": "MULTI_02_BLACK_TEMPLARS",
+      "pregunta_es": "¿Cuándo se utiliza Slayers of Abominations y qué indican WHEN y TARGET en las reglas generales?",
+      "consulta_en": "Black Templars Slayers of Abominations when target core rules using stratagems WHEN TARGET",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Pdfs/eng_08-06_warhammer40000_faction_pack_black_templars-3rhveur6zi-dsptpcxpkh.pdf",
+          "pagina": 2,
+          "anclas": [
+            "SLAYERS OF ABOMINATIONS",
+            "WHEN: Fight phase"
+          ]
+        },
+        {
+          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 54,
+          "anclas": [
+            "USING STRATAGEMS 15.01",
+            "WHEN: When it can be used"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Slayers of Abominations se usa en la fase de combate, cuando se selecciona para luchar a una Sword Brethren Squad amiga; TARGET es esa unidad. Core Rules define WHEN como el momento de uso y TARGET como las unidades a las que se puede dirigir."
+    }
+  ]
+}
+
