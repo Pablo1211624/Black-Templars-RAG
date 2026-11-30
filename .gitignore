@@ -1,15 +1,57 @@
-# Entorno virtual de Python
-.venv/
 
-# Caché de Python y pytest
+# ==========================================
+# PYTHON
+# ==========================================
 __pycache__/
-.pytest_cache/
 *.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
-# Documentación auxiliar
-DocumentosNonecesarios/
+# ==========================================
+# ENTORNOS VIRTUALES
+# ==========================================
+.venv/
+.venv-rag/
+venv/
+env/
 
-# Reportes generados por los analizadores
-Backend/preprocesos/*Reporte*.json
-Backend/preprocesos/*Reporte*.txt
-Backend/preprocesos/*.png
+# Python 3.14 y caché de uv
+.python_rag/
+.uv_cache_rag/
+
+# ==========================================
+# CLAVES Y VARIABLES PRIVADAS
+# ==========================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ==========================================
+# CHROMADB Y MODELOS LOCALES
+# ==========================================
+Backend/.chroma_rag/
+Backend/.cache_rag/
+
+# ==========================================
+# RESULTADOS GENERADOS POR EL RAG
+# ==========================================
+Backend/preprocesos/*.json
+Backend/evaluacion/PlantillaRevisionRAG.json
+
+# ==========================================
+# DOCUMENTOS PDF ORIGINALES
+# ==========================================
+Data/Pdfs.zip
+
+# ==========================================
+# ARCHIVOS DEL EDITOR Y SISTEMA
+# ==========================================
+.vscode/
+.idea/
+.DS_Store
+*~
