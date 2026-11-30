@@ -47,6 +47,7 @@ Backend/evaluacion/PlantillaRevisionRAG.json
 # DOCUMENTOS PDF ORIGINALES
 # ==========================================
 Data/Pdfs.zip
+Data/DocumentosNonecesarios/
 
 # ==========================================
 # ARCHIVOS DEL EDITOR Y SISTEMA
