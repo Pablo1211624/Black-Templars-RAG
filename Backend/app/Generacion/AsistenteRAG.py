@@ -284,9 +284,15 @@ def ResponderPregunta(pregunta: str, *, buscador: Any, cliente: Any,
                     'Respuesta': 'Groq generó una respuesta sin evidencias literales válidas. No se mostrará como verificada.',
                     'CitasUsadas': [], 'LlamoGroq': True, 'Modelo': generacion.get('modelo'),
                     'UsoTokens': generacion.get('uso', {}), 'EstrategiaCitas': 'JSONEstricto'}
+        # Persistir la evidencia exacta ya validada para evaluación posterior,
+        # sin guardar el prompt completo ni documentos que no fueron citados.
+        afirmaciones_verificadas = json.loads(texto)['afirmaciones']
         return {**base, 'Estado': 'RespuestaConCitas', 'Respuesta': respuesta_citada,
                 'CitasUsadas': citas, 'LlamoGroq': True, 'Modelo': generacion.get('modelo'),
                 'UsoTokens': generacion.get('uso', {}), 'EstrategiaCitas': 'JSONEstricto',
+                'AfirmacionesConEvidencia': [
+                    {'texto': a['texto'].strip(), 'cita': a['fuente'],
+                     'extracto_literal': a['evidencia_literal']} for a in afirmaciones_verificadas],
                 'Nota': 'Los extractos se encontraron en las fuentes. No se verificó que toda afirmación se deduzca de ellos.'}
     if texto.upper() == 'SIN_EVIDENCIA':
         return {**base, 'Estado': 'SinEvidencia', 'Respuesta':
