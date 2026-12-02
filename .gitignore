@@ -7,9 +7,12 @@ __pycache__/
 *.py[cod]
 
 # Documentación auxiliar
-DocumentosNonecesarios/
+DocumentosNecesarios/
 
 # Reportes generados por los analizadores
 Backend/preprocesos/*Reporte*.json
 Backend/preprocesos/*Reporte*.txt
 Backend/preprocesos/*.png
+
+# PDF demasiado grande para GitHub
+Data/Pdfs/Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf
