@@ -56,3 +56,10 @@ Data/DocumentosNonecesarios/
 .idea/
 .DS_Store
 *~
+
+# Bases vectoriales y cache local del RAG
+Backend/.chroma_rag/
+Backend/.cache_rag/
+
+# Codex demasiado grande para GitHub
+Data/Pdfs/Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf
