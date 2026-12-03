@@ -221,7 +221,7 @@ def main() -> None:
     vista_ruta = args.vista or backend / 'preprocesos' / 'VistaRecuperacionRAG.json'
     banco_ruta = args.banco or backend / 'evaluacion' / 'BancoPreguntasRAG.json'
     respuesta_ruta = args.respuesta or backend / 'preprocesos' / 'RespuestaRAG.json'
-    salida = args.salida or (backend / ('evaluacion/PlantillaRevisionRAG.json' if args.modo == 'plantilla'
+    salida = args.salida or (backend / ('preprocesos/PlantillaRevisionRAG.json' if args.modo == 'plantilla'
                                        else 'preprocesos/AuditoriaRespuestaRAG.json'))
     if salida.resolve() in {vista_ruta.resolve(), banco_ruta.resolve(), respuesta_ruta.resolve()}:
         parser.error('No sobrescribas archivos de origen')

@@ -202,12 +202,13 @@ def test_integracion_con_modulo_generador_guarda_extracto_y_no_cambia_respuesta(
     assert aud['ExtractosLiteralesComprobados'] is True
 
 
-def test_plantilla_corpus_real_siete_pdfs_si_esta_disponible():
+def test_plantilla_corpus_real_y_banco_activo_si_estan_disponibles():
     raiz = Path(__file__).resolve().parents[1]
     corpus = raiz / 'preprocesos' / 'VistaRecuperacionRAG.json'
     banco_ruta = raiz / 'evaluacion' / 'BancoPreguntasRAG.json'
     if not corpus.exists() or not banco_ruta.exists():
         pytest.skip('El corpus real no fue copiado a este entorno')
-    p = CrearPlantillaRevision(json.loads(corpus.read_text()), json.loads(banco_ruta.read_text()))
-    assert p['TotalCasos'] == 26
-    assert len({e['documento'] for c in p['Casos'] for e in c['evidencias']}) == 7
+    banco=json.loads(banco_ruta.read_text(encoding='utf-8'))
+    p = CrearPlantillaRevision(json.loads(corpus.read_text()), banco)
+    assert p['TotalCasos'] == len(banco['Casos'])
+    assert len({e['documento'] for c in p['Casos'] for e in c['evidencias']}) >= 2

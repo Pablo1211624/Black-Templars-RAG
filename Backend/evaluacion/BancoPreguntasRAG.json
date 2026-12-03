@@ -1,466 +1,1762 @@
 {
   "Esquema": "wh40k.banco.recuperacion.v1",
-  "Descripcion": "Banco de 26 preguntas basado en anclas textuales verificables de los 7 PDF; no certifica vigencia ni legalidad.",
-  "Politica": "Los casos de eventos, puntos históricos y campeonato exigen ámbito explicito; los multi-documento requieren todas las evidencias.",
+  "Descripcion": "100 preguntas nuevas, independientes de los bancos de 26 y 45 y del experimento de k. Base: PDF históricos del corpus local; no valida vigencia externa.",
+  "Politica": "Congelar antes del experimento, no ajustar el modelo sobre estas respuestas antes de puntuar. Comparar semántica y condiciones y comprobar que la evidencia sustenta la afirmación. Cita automática != respuesta correcta.",
   "Casos": [
     {
-      "id": "CORE_01_COHERENCIA",
-      "pregunta_es": "¿Qué distancias deben mantener las miniaturas para conservar coherencia de unidad?",
-      "consulta_en": "unit coherency models within horizontal vertical distance rules",
+      "id": "V100_CORE_01",
+      "pregunta_es": "En las reglas generales, ¿quién es el jugador activo y cómo se relaciona con el oponente?",
+      "consulta_en": "ACTIVE PLAYER AND ACTIVE PLAYER AND OPPOSING PLAYER 01.03 At any given",
       "ambito_consulta": "predeterminado",
       "evidencias": [
         {
-          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-          "pagina": 14,
-          "anclas": [
-            "COHERENCY 03.03",
-            "Within 2"
-          ]
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 8,
+          "anclas": ["ACTIVE PLAYER AND OPPOSING PLAYER 01.03 At any given"]
         }
       ],
-      "respuesta_referencia": "Cada modelo debe estar a 2 pulgadas horizontales y 5 verticales de al menos otro modelo de su unidad; y a 9 pulgadas horizontales y 5 verticales de todos los demás."
+      "respuesta_referencia": "En cada momento hay un jugador activo y otro oponente; intercambian esos papeles conforme avanza la batalla.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
     },
     {
-      "id": "CORE_02_BATTLESHOCK",
-      "pregunta_es": "¿Qué restricciones tiene una unidad afectada por battle-shock?",
-      "consulta_en": "battle-shocked unit cannot use stratagems actions objective control",
+      "id": "V100_CORE_02",
+      "pregunta_es": "¿Desde dónde se mide normalmente la distancia a una miniatura con peana?",
+      "consulta_en": "MEASURING DISTANCES 01.04 MEASURING DISTANCES 01.04 Distances in Warhammer 40,000 are measured",
       "ambito_consulta": "predeterminado",
       "evidencias": [
         {
-          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
           "pagina": 9,
           "anclas": [
-            "BATTLE-SHOCK ROLLS 01.07",
-            "cannot target that unit"
+            "MEASURING DISTANCES 01.04 Distances in Warhammer 40,000 are measured"
           ]
         }
       ],
-      "respuesta_referencia": "Si falla la prueba, la unidad queda battle-shocked: su OC es «-», no puede ser objetivo de estratagemas de su controlador y no puede iniciar ni completar acciones."
+      "respuesta_referencia": "Desde o hasta la parte más cercana de su peana, salvo que otra regla indique lo contrario.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
     },
     {
-      "id": "CORE_03_ROTACION",
-      "pregunta_es": "¿Rotar una miniatura cuenta para la distancia recorrida?",
-      "consulta_en": "rotating a model does not count towards distance moved",
+      "id": "V100_CORE_03",
+      "pregunta_es": "¿Qué significa una tirada de 3+ y cómo se calcula una tirada de 2D6?",
+      "consulta_en": "DICE 01.05 DICE 01.05 You will require some six‑sided dice (often",
       "ambito_consulta": "predeterminado",
       "evidencias": [
         {
-          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 9,
+          "anclas": ["DICE 01.05 You will require some six‑sided dice (often"]
+        }
+      ],
+      "respuesta_referencia": "3+ significa un resultado de tres o más; 2D6 significa lanzar dos dados de seis caras y sumar sus resultados.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_04",
+      "pregunta_es": "¿Cómo se considera exitosa una tirada de liderazgo de una unidad?",
+      "consulta_en": "LEADERSHIP ROLLS 01.06 LEADERSHIP ROLLS 01.06 To make a leadership roll for",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 9,
+          "anclas": ["LEADERSHIP ROLLS 01.06 To make a leadership roll for"]
+        }
+      ],
+      "respuesta_referencia": "Se tiran 2D6: el resultado tiene que ser al menos igual a uno de los valores de liderazgo (Ld) de la unidad.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_05",
+      "pregunta_es": "Si la característica de movimiento M de un modelo es un guion, ¿qué implica?",
+      "consulta_en": "2. PROFILES 02.02 2. PROFILES 02.02 These contain the following characteristics that",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 10,
+          "anclas": [
+            "2. PROFILES 02.02 These contain the following characteristics that"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Se puede desplegar pero no mover de otra manera, según la definición de la característica M.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_CORE_06",
+      "pregunta_es": "¿Qué indica la característica A de un arma, y en qué se diferencia de su alcance R?",
+      "consulta_en": "4. WEAPONS 02.04 4. WEAPONS 02.04 Weapons have the following characteristics: Range",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 10,
+          "anclas": [
+            "4. WEAPONS 02.04 Weapons have the following characteristics: Range"
+          ]
+        }
+      ],
+      "respuesta_referencia": "A indica cuántos dados de ataque se utilizan, mientras que R indica la distancia a la que puede disparar el arma.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_07",
+      "pregunta_es": "¿Para qué sirven las keywords de facción al construir un ejército?",
+      "consulta_en": "5. KEYWORDS 02.05 5. KEYWORDS 02.05 Datasheets have a list of keywords,",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 10,
+          "anclas": ["5. KEYWORDS 02.05 Datasheets have a list of keywords,"]
+        }
+      ],
+      "respuesta_referencia": "Determinan qué miniaturas se pueden incluir en el ejército; durante el juego funcionan como las demás keywords.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_08",
+      "pregunta_es": "¿Qué información recoge Unit Composition respecto al número de miniaturas y su equipo inicial?",
+      "consulta_en": "6. UNIT COMPOSITION 6. UNIT COMPOSITION AND OTHER RULES 02.06 This section",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 11,
+          "anclas": ["6. UNIT COMPOSITION AND OTHER RULES 02.06 This section"]
+        }
+      ],
+      "respuesta_referencia": "Detalla cuántos modelos y de qué tipos integran la unidad y su equipo por defecto, con otras restricciones si corresponden.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_09",
+      "pregunta_es": "¿En qué momento se utilizan las opciones de wargear de una ficha?",
+      "consulta_en": "7. WARGEAR OPTIONS 02.07 7. WARGEAR OPTIONS 02.07 Some datasheets have a list",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 11,
+          "anclas": ["7. WARGEAR OPTIONS 02.07 Some datasheets have a list"]
+        }
+      ],
+      "respuesta_referencia": "Al incluir la unidad en tu ejército, permiten sustituir o modificar las armas y el equipo de sus modelos.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_10",
+      "pregunta_es": "Al mover una miniatura en línea recta, ¿desde qué punto se mide su desplazamiento?",
+      "consulta_en": "MOVING A MODEL IN A STRAIGHT LINE MOVING A MODEL IN A STRAIGHT LINE Each time",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
           "pagina": 12,
-          "anclas": [
-            "ROTATING A MODEL",
-            "does not count towards the distance"
-          ]
+          "anclas": ["MOVING A MODEL IN A STRAIGHT LINE Each time"]
         }
       ],
-      "respuesta_referencia": "No. Rotar una miniatura alrededor del centro de su base no cuenta para la distancia recorrida."
+      "respuesta_referencia": "Se mide desde el mismo punto de su peana al principio y al final de ese desplazamiento y se suma al resto de movimientos.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
     },
     {
-      "id": "CORE_04_ESTRATAGEMAS",
-      "pregunta_es": "¿Cuántas veces puedo usar la misma estratagema durante una fase?",
-      "consulta_en": "same stratagem more than once in the same phase restrictions",
+      "id": "V100_CORE_11",
+      "pregunta_es": "¿Qué comprobaciones debes realizar después de terminar de mover o colocar una unidad?",
+      "consulta_en": "ENDING A MOVE ENDING A MOVE After you have finished setting up",
       "ambito_consulta": "predeterminado",
       "evidencias": [
         {
-          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-          "pagina": 54,
-          "anclas": [
-            "USING STRATAGEMS 15.01",
-            "cannot use the same stratagem more than once"
-          ]
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 12,
+          "anclas": ["ENDING A MOVE After you have finished setting up"]
         }
       ],
-      "respuesta_referencia": "En general, cada jugador no puede usar la misma estratagema más de una vez en la misma fase."
+      "respuesta_referencia": "Comprobar coherencia, que ninguna miniatura se superponga a otra o quede incrustada en terreno y que se cumplan las condiciones del movimiento.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
     },
     {
-      "id": "BT_01_OC",
-      "pregunta_es": "¿Qué bonificación de control de objetivos reciben los Sword Brethren en Marshal’s Household?",
-      "consulta_en": "faith fuelled resolve sword brethren squad +1 OC Marshal household",
+      "id": "V100_CORE_12",
+      "pregunta_es": "¿En qué estado de coherencia y contacto debe quedar una unidad cuando se coloca en el tablero?",
+      "consulta_en": "SET UP 03.02 SET UP 03.02 Before your units can move and",
       "ambito_consulta": "predeterminado",
       "evidencias": [
         {
-          "documento": "Pdfs/eng_08-06_warhammer40000_faction_pack_black_templars-3rhveur6zi-dsptpcxpkh.pdf",
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 14,
+          "anclas": ["SET UP 03.02 Before your units can move and"]
+        }
+      ],
+      "respuesta_referencia": "Debe quedar en coherencia, sin estar trabada y cumpliendo las demás restricciones de despliegue aplicables.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_CORE_13",
+      "pregunta_es": "Si una unidad acaba el turno fuera de coherencia, ¿cómo se corrige?",
+      "consulta_en": "REGAINING COHERENCY REGAINING COHERENCY In the End of Turn step of",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 14,
+          "anclas": ["REGAINING COHERENCY In the End of Turn step of"]
+        }
+      ],
+      "respuesta_referencia": "Al finalizar el turno se eliminan modelos uno a uno hasta recuperar la coherencia; esos modelos se consideran destruidos sin activar efectos de destrucción.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_14",
+      "pregunta_es": "¿Puede disparar una miniatura que no tenga ninguna arma de disparo?",
+      "consulta_en": "MODELS WITHOUT MODELS WITHOUT RANGED/MELEE WEAPONS A model that does not",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 16,
+          "anclas": [
+            "MODELS WITHOUT RANGED/MELEE WEAPONS A model that does not"
+          ]
+        }
+      ],
+      "respuesta_referencia": "No; una miniatura sin armas a distancia no puede realizar ataques a distancia.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_CORE_15",
+      "pregunta_es": "¿Qué tres condiciones debe cumplir normalmente una unidad enemiga para ser objetivo de disparos?",
+      "consulta_en": "WHILE SHOOTING WHILE SHOOTING Select one enemy unit to be the",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 16,
+          "anclas": ["WHILE SHOOTING Select one enemy unit to be the"]
+        }
+      ],
+      "respuesta_referencia": "Debe ser visible para el modelo atacante, estar dentro del alcance del arma y no estar trabada, salvo excepciones.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_16",
+      "pregunta_es": "Si un arma de combate tiene A=2, ¿cuál es el máximo de unidades enemigas que puede escoger como objetivos?",
+      "consulta_en": "WHILE FIGHTING WHILE FIGHTING Select one or more enemy units to",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 16,
+          "anclas": ["WHILE FIGHTING Select one or more enemy units to"]
+        }
+      ],
+      "respuesta_referencia": "Como máximo dos unidades, y cada una debe estar trabada con el modelo que porta el arma.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_17",
+      "pregunta_es": "¿Qué se selecciona antes de reunir los dados de ataque para resolver ataques?",
+      "consulta_en": "3. RESOLVE ATTACKS 04.03 3. RESOLVE ATTACKS 04.03 Resolve attacks using the following",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 17,
+          "anclas": [
+            "3. RESOLVE ATTACKS 04.03 Resolve attacks using the following"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Primero se elige una unidad enemiga objetivo; después se escoge un arma no resuelta contra ella y se reúnen sus dados de ataque.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_18",
+      "pregunta_es": "¿Cuándo se consideran idénticos dos ataques a efectos de resolverlos juntos?",
+      "consulta_en": "IDENTICAL ATTACKS IDENTICAL ATTACKS Identical attacks are those that have the",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 17,
+          "anclas": [
+            "IDENTICAL ATTACKS Identical attacks are those that have the"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Cuando comparten BS/WS, Fuerza, AP, Daño y todas las habilidades o reglas aplicables.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_19",
+      "pregunta_es": "Al repartir los ataques cuerpo a cuerpo de un arma entre varios objetivos, ¿qué se debe declarar previamente?",
+      "consulta_en": "SPLITTING MELEE ATTACKS SPLITTING MELEE ATTACKS While selecting targets, if you select",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 17,
+          "anclas": [
+            "SPLITTING MELEE ATTACKS While selecting targets, if you select"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Cuántos ataques irá a cada objetivo, asignando por lo menos uno a cada unidad seleccionada.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_20",
+      "pregunta_es": "¿Cómo se forman los grupos de asignación de heridas de una unidad con personajes?",
+      "consulta_en": "3. SAVE ROLLS 05.03 3. SAVE ROLLS 05.03 The opposing player resolves the",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 19,
+          "anclas": ["3. SAVE ROLLS 05.03 The opposing player resolves the"]
+        }
+      ],
+      "respuesta_referencia": "Un grupo independiente por cada CHARACTER y grupos para los demás modelos que compartan W, Sv e InSv.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_21",
+      "pregunta_es": "¿Qué ocurre con los ataques sobrantes si todos los modelos del objetivo son destruidos?",
+      "consulta_en": "4. INFLICT DAMAGE 05.04 4. INFLICT DAMAGE 05.04 The opposing player resolves the",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 19,
+          "anclas": ["4. INFLICT DAMAGE 05.04 The opposing player resolves the"]
+        }
+      ],
+      "respuesta_referencia": "Los ataques que no quedan por resolver se pierden una vez destruida toda la unidad objetivo.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_CORE_22",
+      "pregunta_es": "¿Qué se resuelve al comenzar una ronda de batalla, antes de los turnos de los jugadores?",
+      "consulta_en": "THE BATTLE ROUND THE BATTLE ROUND 1. START OF BATTLE ROUND 07.01",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 28,
+          "anclas": ["THE BATTLE ROUND 1. START OF BATTLE ROUND 07.01"]
+        }
+      ],
+      "respuesta_referencia": "Las reglas activadas al inicio de la ronda; después se pasa a los turnos de los jugadores.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_23",
+      "pregunta_es": "Al terminar una ronda, ¿se resuelven primero las reglas comunes o las condiciones de misión?",
+      "consulta_en": "3. END OF BATTLE ROUND 07.03 3. END OF BATTLE ROUND 07.03 Rules that are",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 28,
+          "anclas": ["3. END OF BATTLE ROUND 07.03 Rules that are"]
+        }
+      ],
+      "respuesta_referencia": "Primero las reglas de fin de ronda ajenas a misión; luego los efectos de misión alcanzados por los jugadores.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_24",
+      "pregunta_es": "¿Qué unidades deben efectuar un chequeo de battle-shock en el paso correspondiente de la fase de mando?",
+      "consulta_en": "3. BATTLE-SHOCK 08.03 3. BATTLE-SHOCK 08.03 The active player must now make",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 30,
+          "anclas": ["3. BATTLE-SHOCK 08.03 The active player must now make"]
+        }
+      ],
+      "respuesta_referencia": "Las que ya estén battle-shocked y las que estén a la mitad o por debajo de su fuerza inicial.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_25",
+      "pregunta_es": "¿Qué implica elegir Remain Stationary para los modelos de una unidad?",
+      "consulta_en": "REMAIN STATIONARY 09.04 REMAIN STATIONARY 09.04 MAXIMUM DISTANCE: ‘–’ ELIGIBLE IF: Any",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 33,
+          "anclas": [
+            "REMAIN STATIONARY 09.04 MAXIMUM DISTANCE: ‘–’ ELIGIBLE IF: Any"
+          ]
+        }
+      ],
+      "respuesta_referencia": "No se desplazan ni rotan, y no activan reglas que se disparen al iniciar o terminar movimientos.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_26",
+      "pregunta_es": "¿Cuál es el límite de distancia de un Normal Move y qué situación requiere?",
+      "consulta_en": "NORMAL MOVE 09.05 NORMAL MOVE 09.05 MAXIMUM DISTANCE: Your unit’s M characteristic.",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 33,
+          "anclas": [
+            "NORMAL MOVE 09.05 MAXIMUM DISTANCE: Your unit’s M characteristic."
+          ]
+        }
+      ],
+      "respuesta_referencia": "Como máximo la característica M de la unidad; normalmente debe estar en el campo de batalla y no trabada.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_27",
+      "pregunta_es": "¿Cómo se determina la distancia máxima de un Advance Move?",
+      "consulta_en": "ADVANCE MOVE 09.06 ADVANCE MOVE 09.06 MAXIMUM DISTANCE: Advance roll + your",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 33,
+          "anclas": ["ADVANCE MOVE 09.06 MAXIMUM DISTANCE: Advance roll + your"]
+        }
+      ],
+      "respuesta_referencia": "Se suma la tirada de avance al valor M de la unidad, bajo los requisitos de Advance Move.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_28",
+      "pregunta_es": "¿Cuándo es elegible una unidad para realizar un Fall-back Move?",
+      "consulta_en": "FALL-BACK MOVE 09.07 FALL-BACK MOVE 09.07 MAXIMUM DISTANCE: Your unit’s M characteristic.",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 33,
+          "anclas": [
+            "FALL-BACK MOVE 09.07 MAXIMUM DISTANCE: Your unit’s M characteristic."
+          ]
+        }
+      ],
+      "respuesta_referencia": "Cuando está trabada, y su distancia máxima está limitada por su M.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_29",
+      "pregunta_es": "¿Cuándo puede una unidad usar Normal Shooting y qué capacidad adicional proporciona [INDIRECT FIRE]?",
+      "consulta_en": "NORMAL SHOOTING 10.04 NORMAL SHOOTING 10.04 ELIGIBLE IF: Your unit is unengaged",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 34,
+          "anclas": [
+            "NORMAL SHOOTING 10.04 ELIGIBLE IF: Your unit is unengaged"
+          ]
+        },
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 82,
+          "anclas": [
+            "[INDIRECT FIRE] 24.19 Indirect fire weapons launch munitions over"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Normal Shooting exige estar destrabada y no haber avanzado. [INDIRECT FIRE] permite el tipo de disparo indirecto conforme a sus condiciones.",
+      "categoria": "multifuente",
+      "tipo_riesgo": "multifuente"
+    },
+    {
+      "id": "V100_CORE_30",
+      "pregunta_es": "¿Después de avanzar, qué armas puede elegir una unidad al usar Assault Shooting y puede comenzar una acción después?",
+      "consulta_en": "ASSAULT SHOOTING 10.05 ASSAULT SHOOTING 10.05 ELIGIBLE IF: All of the following",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 35,
+          "anclas": ["ASSAULT SHOOTING 10.05 ELIGIBLE IF: All of the following"]
+        }
+      ],
+      "respuesta_referencia": "Solo puede disparar con armas [ASSAULT] y queda inelegible para comenzar acciones el resto de esa fase.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_31",
+      "pregunta_es": "¿Qué diferencia establece Close-quarters Shooting entre MONSTER/VEHICLE y otras unidades trabadas?",
+      "consulta_en": "CLOSE‑QUARTERS SHOOTING 10.06 CLOSE‑QUARTERS SHOOTING 10.06 ELIGIBLE IF: All of the following",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 35,
+          "anclas": [
+            "CLOSE‑QUARTERS SHOOTING 10.06 ELIGIBLE IF: All of the following"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Los MONSTER/VEHICLE pueden usar armas distintas de CLOSE-QUARTERS bajo penalización -1 a impactar, respetando BLAST; otros modelos solo armas CLOSE-QUARTERS y blancos trabados.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_32",
+      "pregunta_es": "¿Qué restricciones adicionales tiene Indirect Shooting al disparar contra enemigos no visibles?",
+      "consulta_en": "INDIRECT SHOOTING 10.07 INDIRECT SHOOTING 10.07 ELIGIBLE IF: All of the following",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 35,
+          "anclas": [
+            "INDIRECT SHOOTING 10.07 ELIGIBLE IF: All of the following"
+          ]
+        }
+      ],
+      "respuesta_referencia": "El objetivo recibe cobertura, no se repiten tiradas de impacto y en general un resultado natural 1-5 falla, salvo la excepción de quedarse inmóvil y tener visibilidad por unidad amiga.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_33",
+      "pregunta_es": "¿Qué distancia máxima tiene un Pile-in Move?",
+      "consulta_en": "PILE-IN MOVE 12.03 PILE-IN MOVE 12.03 MAXIMUM DISTANCE: 3\" ELIGIBLE IF: It",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 38,
+          "anclas": ["PILE-IN MOVE 12.03 MAXIMUM DISTANCE: 3\" ELIGIBLE IF: It"]
+        }
+      ],
+      "respuesta_referencia": "Tres pulgadas, siempre que la unidad cumpla los requisitos de elegibilidad del Pile-in.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_34",
+      "pregunta_es": "¿Cuándo es elegible una unidad para luchar durante la fase de combate?",
+      "consulta_en": "3. FIGHT 12.04 3. FIGHT 12.04 A unit is eligible to fight",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 40,
+          "anclas": ["3. FIGHT 12.04 A unit is eligible to fight"]
+        }
+      ],
+      "respuesta_referencia": "Cuando no haya sido seleccionada antes para luchar esa fase y cumpla las condiciones de esa secuencia.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_35",
+      "pregunta_es": "¿Qué condición de combate debe cumplir una unidad para usar Normal Fight?",
+      "consulta_en": "NORMAL FIGHT 12.05 NORMAL FIGHT 12.05 ELIGIBLE IF: Your unit is engaged.",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 40,
+          "anclas": ["NORMAL FIGHT 12.05 ELIGIBLE IF: Your unit is engaged."]
+        }
+      ],
+      "respuesta_referencia": "Debe estar trabada con el enemigo.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_CORE_36",
+      "pregunta_es": "¿Puede una unidad no trabada realizar un Overrun Fight?",
+      "consulta_en": "OVERRUN FIGHT 12.06 OVERRUN FIGHT 12.06 ELIGIBLE IF: Your unit is unengaged,",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 40,
+          "anclas": ["OVERRUN FIGHT 12.06 ELIGIBLE IF: Your unit is unengaged,"]
+        }
+      ],
+      "respuesta_referencia": "Sí, si cumple los requisitos de Overrun Fight; la elegibilidad incluye unidades no trabadas en las condiciones establecidas.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_CORE_37",
+      "pregunta_es": "¿Qué distancia máxima permite Consolidation Move?",
+      "consulta_en": "CONSOLIDATION MOVE 12.08 CONSOLIDATION MOVE 12.08 MAXIMUM DISTANCE: 3\" ELIGIBLE IF: It",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 42,
+          "anclas": [
+            "CONSOLIDATION MOVE 12.08 MAXIMUM DISTANCE: 3\" ELIGIBLE IF: It"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Hasta tres pulgadas conforme a las condiciones y modos de consolidación.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_38",
+      "pregunta_es": "¿A qué se refiere Terrain Categories y por qué son relevantes?",
+      "consulta_en": "TERRAIN CATEGORIES 13.02 TERRAIN CATEGORIES 13.02 Each terrain feature belongs to a",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 46,
+          "anclas": [
+            "TERRAIN CATEGORIES 13.02 Each terrain feature belongs to a"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Todo elemento de terreno tiene una categoría que determina sus efectos sobre movimiento y visibilidad.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_39",
+      "pregunta_es": "¿Qué ejemplos de terreno Exposed dan las reglas y se puede atravesar sin dificultad?",
+      "consulta_en": "EXPOSED 13.03 EXPOSED 13.03 Exposed terrain offers only scant protection to",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 46,
+          "anclas": [
+            "EXPOSED 13.03 Exposed terrain offers only scant protection to"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Cráteres, alambre de espino y escombros dispersos; se atraviesan sin impedimento.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_CORE_40",
+      "pregunta_es": "¿Qué tres ejemplos de terreno Light aparecen en Core Rules?",
+      "consulta_en": "LIGHT 13.04 LIGHT 13.04 Light terrain can provide cover from incoming",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 46,
+          "anclas": [
+            "LIGHT 13.04 Light terrain can provide cover from incoming"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Barricadas, muros bajos y estatuas.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_41",
+      "pregunta_es": "¿Qué ejemplos concretos se dan de terreno Dense?",
+      "consulta_en": "DENSE 13.05 DENSE 13.05 Dense terrain is an obstacle to even",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 46,
+          "anclas": ["DENSE 13.05 Dense terrain is an obstacle to even"]
+        }
+      ],
+      "respuesta_referencia": "Edificios, ruinas, contenedores blindados y bosques.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_42",
+      "pregunta_es": "Al subir y bajar un elemento de terreno, ¿qué distancia horizontal máxima respecto del terreno se exige y cómo se cuenta el desplazamiento vertical?",
+      "consulta_en": "MOVING VERTICALLY MOVING VERTICALLY Models can move vertically to ascend or",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 48,
+          "anclas": [
+            "MOVING VERTICALLY Models can move vertically to ascend or"
+          ]
+        }
+      ],
+      "respuesta_referencia": "La miniatura debe permanecer a una distancia horizontal máxima de media pulgada del terreno; se suman los ascensos y descensos a la distancia recorrida.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_43",
+      "pregunta_es": "Cuando una unidad cumple los requisitos de Benefit of Cover, ¿qué modificador sufre el disparo enemigo?",
+      "consulta_en": "BENEFIT OF COVER 13.08 BENEFIT OF COVER 13.08 Each time a ranged attack",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 50,
+          "anclas": ["BENEFIT OF COVER 13.08 Each time a ranged attack"]
+        }
+      ],
+      "respuesta_referencia": "Se empeora en 1 la característica BS del ataque a distancia contra la unidad con cobertura.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_44",
+      "pregunta_es": "¿Qué condiciones debe cumplir una miniatura para estar Hidden y cuál es su detection range habitual?",
+      "consulta_en": "HIDDEN 13.09 HIDDEN 13.09 A model is hidden while all of",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 50,
+          "anclas": ["HIDDEN 13.09 A model is hidden while all of"]
+        }
+      ],
+      "respuesta_referencia": "INFANTRY/BEASTS/SWARM dentro de terreno denso y su unidad no ha realizado ataques de disparo este turno ni el anterior; rango de detección normal de 15 pulgadas.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_45",
+      "pregunta_es": "¿Qué efecto tiene Obscuring para la visibilidad a través de un área de terreno?",
+      "consulta_en": "OBSCURING 13.10 OBSCURING 13.10 Terrain areas containing one or more light",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 50,
+          "anclas": [
+            "OBSCURING 13.10 Terrain areas containing one or more light"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Las áreas con terreno Light o Dense pueden bloquear líneas de visión conforme a los criterios de Obscuring.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_46",
+      "pregunta_es": "¿Qué límite de altura aplica Solid a los huecos por los que no puede trazarse visión?",
+      "consulta_en": "SOLID 13.11 SOLID 13.11 Dense terrain features have the Solid rule.",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 50,
+          "anclas": ["SOLID 13.11 Dense terrain features have the Solid rule."]
+        }
+      ],
+      "respuesta_referencia": "No se puede trazar línea de visión por huecos encerrados a 3 pulgadas o menos del suelo en terreno denso.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_47",
+      "pregunta_es": "¿Qué establece una misión sobre la ubicación de los objetivos?",
+      "consulta_en": "TERRAIN OBJECTIVES 14.01 TERRAIN OBJECTIVES 14.01 If a mission uses objectives, it",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 52,
+          "anclas": [
+            "TERRAIN OBJECTIVES 14.01 If a mission uses objectives, it"
+          ]
+        }
+      ],
+      "respuesta_referencia": "La misión especifica dónde se colocan los objetivos y se aplica la regla Terrain Objectives.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_48",
+      "pregunta_es": "¿Quién controla los objetivos al comienzo de la batalla?",
+      "consulta_en": "LEVEL OF CONTROL 14.02 LEVEL OF CONTROL 14.02 At the start of the",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 52,
+          "anclas": ["LEVEL OF CONTROL 14.02 At the start of the"]
+        }
+      ],
+      "respuesta_referencia": "Ningún jugador; se determina después comparando el nivel de control de las unidades correspondientes.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_49",
+      "pregunta_es": "¿Hasta cuándo conserva un jugador un objetivo que haya asegurado pese a quedarse sin unidades cerca?",
+      "consulta_en": "SECURED OBJECTIVES 14.03 SECURED OBJECTIVES 14.03 Some rules allow an objective to",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 52,
+          "anclas": [
+            "SECURED OBJECTIVES 14.03 Some rules allow an objective to"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Hasta que al final de una fase el nivel de control del rival sobre ese objetivo sea mayor que el suyo.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_50",
+      "pregunta_es": "Si se usa Command Re-roll para repetir una carga de 2D6, ¿puedes repetir un único dado?",
+      "consulta_en": "COMMAND RE-ROLL 15.02 COMMAND RE-ROLL 15.02 1CP CORE STRATAGEM A great commander",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 56,
+          "anclas": [
+            "COMMAND RE-ROLL 15.02 1CP CORE STRATAGEM A great commander"
+          ]
+        }
+      ],
+      "respuesta_referencia": "No: las tiradas de carga deben repetirse completas, aunque normalmente una repetición de un conjunto de dados puede escoger un solo dado.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_CORE_51",
+      "pregunta_es": "¿Qué habilidad obtiene el arma cuerpo a cuerpo del CHARACTER seleccionado con Epic Challenge?",
+      "consulta_en": "EPIC CHALLENGE 15.03 EPIC CHALLENGE 15.03 1CP CORE STRATAGEM The legends of",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 56,
+          "anclas": ["EPIC CHALLENGE 15.03 1CP CORE STRATAGEM The legends of"]
+        }
+      ],
+      "respuesta_referencia": "Ese CHARACTER elegido obtiene [PRECISION] en sus armas cuerpo a cuerpo hasta el final de la fase.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_52",
+      "pregunta_es": "¿Qué concede Insane Bravery a un chequeo de battle-shock y cuál es su límite por partida?",
+      "consulta_en": "INSANE BRAVERY 15.04 INSANE BRAVERY 15.04 1CP CORE STRATAGEM Indifferent to their",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 56,
+          "anclas": [
+            "INSANE BRAVERY 15.04 1CP CORE STRATAGEM Indifferent to their"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Convierte automáticamente en éxito la tirada de battle-shock de esa unidad; no puede usarse más de una vez por batalla.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_53",
+      "pregunta_es": "¿A qué distancia debe estar el enemigo para la estratagema Explosives y cómo inflige las heridas mortales?",
+      "consulta_en": "EXPLOSIVES 15.05 EXPLOSIVES 15.05 1CP CORE STRATAGEM Priming grenades or other",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 56,
+          "anclas": [
+            "EXPLOSIVES 15.05 1CP CORE STRATAGEM Priming grenades or other"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Enemigo destrabado visible hasta 8 pulgadas del modelo elegido; se tiran seis D6 y cada 4+ provoca una herida mortal.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_54",
+      "pregunta_es": "Al utilizar Crushing Impact, ¿cómo se usan los dados igual a la resistencia T y qué riesgos tiene la unidad que carga?",
+      "consulta_en": "CRUSHING IMPACT 15.06 CRUSHING IMPACT 15.06 1CP CORE STRATAGEM In extremis, armoured",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 56,
+          "anclas": [
+            "CRUSHING IMPACT 15.06 1CP CORE STRATAGEM In extremis, armoured"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Se tiran tantos D6 como T del modelo; cada 1 causa una herida mortal propia y cada 5+ una al enemigo, con máximo 6 a cada unidad enemiga.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_55",
+      "pregunta_es": "¿Se puede usar Rapid Ingress en la primera ronda y cuándo se activa normalmente?",
+      "consulta_en": "RAPID INGRESS 15.07 RAPID INGRESS 15.07 1CP CORE STRATAGEM Be it cunning",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 57,
+          "anclas": ["RAPID INGRESS 15.07 1CP CORE STRATAGEM Be it cunning"]
+        }
+      ],
+      "respuesta_referencia": "No se usa en la primera ronda; se activa al final de la fase de movimiento del rival para una unidad elegible en reservas.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_CORE_56",
+      "pregunta_es": "¿Qué unidades protege Smokescreen y qué beneficio proporciona durante el disparo enemigo?",
+      "consulta_en": "SMOKESCREEN 15.10 SMOKESCREEN 15.10 1CP CORE STRATAGEM Even the most skilled",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 57,
+          "anclas": [
+            "SMOKESCREEN 15.10 1CP CORE STRATAGEM Even the most skilled"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Una unidad amiga SMOKE; obtiene cobertura frente a ataques y puede conferirla a unidades ocultas parcialmente por sus modelos, hasta el final de la fase.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_CORE_57",
+      "pregunta_es": "¿Qué habilidad temporal concede Counteroffensive y cuál es la obligación sobre la siguiente unidad propia que lucha?",
+      "consulta_en": "COUNTEROFFENSIVE 15.12 COUNTEROFFENSIVE 15.12 2CP CORE STRATAGEM In close‑quarters combat, the",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 57,
+          "anclas": [
+            "COUNTEROFFENSIVE 15.12 2CP CORE STRATAGEM In close‑quarters combat, the"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Concede Fights First a la unidad hasta el fin de la fase y esta debe ser la siguiente seleccionada para luchar.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_CORE_58",
+      "pregunta_es": "Si una unidad realizando una acción se mueve normalmente o abandona el campo de batalla, ¿completa la acción?",
+      "consulta_en": "COMPLETING AN ACTION COMPLETING AN ACTION If a unit performing an action",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 58,
+          "anclas": ["COMPLETING AN ACTION If a unit performing an action"]
+        }
+      ],
+      "respuesta_referencia": "No; un movimiento distinto de pile-in/consolidación, o abandonar el campo, impide completarla.",
+      "categoria": "regla_general",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_BT_01",
+      "pregunta_es": "En Marshal’s Household, ¿se permite incluir unidades Adeptus Astartes de otro capítulo?",
+      "consulta_en": "MARSHAL’S HOUSEHOLD MARSHAL’S HOUSEHOLD DETACHMENT RULES FAITH-FUELLED RESOLVE Uncompromising in the",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
           "pagina": 2,
           "anclas": [
-            "FAITH-FUELLED RESOLVE",
-            "units have +1 OC"
+            "MARSHAL’S HOUSEHOLD DETACHMENT RULES FAITH-FUELLED RESOLVE Uncompromising in their"
           ]
         }
       ],
-      "respuesta_referencia": "Las unidades amigas SWORD BRETHREN SQUAD reciben +1 al Control de Objetivos (OC)."
+      "respuesta_referencia": "No; se permiten Black Templars, pero no unidades Adeptus Astartes procedentes de otro Chapter.",
+      "categoria": "restriccion",
+      "tipo_riesgo": "atribucion"
     },
     {
-      "id": "BT_02_MONSTRUOS",
-      "pregunta_es": "¿Qué bonificación otorga Slayers of Abominations al atacar monstruos o vehículos?",
-      "consulta_en": "Slayers of Abominations monster vehicle melee attacks +2 strength",
+      "id": "V100_BT_02",
+      "pregunta_es": "¿En qué fase se activa Blade of Detestation y qué unidad propia puede usarlo?",
+      "consulta_en": "BLADE OF DETESTATION BLADE OF DETESTATION 1CP MARSHAL’S HOUSEHOLD STRATAGEM With roared",
       "ambito_consulta": "predeterminado",
       "evidencias": [
         {
-          "documento": "Pdfs/eng_08-06_warhammer40000_faction_pack_black_templars-3rhveur6zi-dsptpcxpkh.pdf",
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
           "pagina": 2,
           "anclas": [
-            "SLAYERS OF ABOMINATIONS",
-            "have +2 S"
+            "BLADE OF DETESTATION 1CP MARSHAL’S HOUSEHOLD STRATAGEM With roared"
           ]
         }
       ],
-      "respuesta_referencia": "Sus ataques cuerpo a cuerpo dirigidos a una unidad MONSTER o VEHICLE obtienen +2 a Fuerza."
+      "respuesta_referencia": "En la fase de carga propia, cuando una Sword Brethren Squad amiga termina su Charge Move.",
+      "categoria": "estratagema",
+      "tipo_riesgo": "temporal"
     },
     {
-      "id": "BT_03_BLADE",
-      "pregunta_es": "¿Cuántas heridas mortales como máximo puede causar Blade of Detestation?",
-      "consulta_en": "Blade of Detestation maximum of 6 mortal wounds",
+      "id": "V100_BT_03",
+      "pregunta_es": "¿Las mejoras del destacamento The Living Miracle cuentan para el máximo de enhancements del ejército?",
+      "consulta_en": "THE LIVING MIRACLE THE LIVING MIRACLE DETACHMENT RULES ANOINTED CHAMPION The warrior",
       "ambito_consulta": "predeterminado",
       "evidencias": [
         {
-          "documento": "Pdfs/eng_08-06_warhammer40000_faction_pack_black_templars-3rhveur6zi-dsptpcxpkh.pdf",
-          "pagina": 2,
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
+          "pagina": 3,
           "anclas": [
-            "BLADE OF DETESTATION",
-            "maximum of 6 mortal wounds"
+            "THE LIVING MIRACLE DETACHMENT RULES ANOINTED CHAMPION The warrior"
           ]
         }
       ],
-      "respuesta_referencia": "La estratagema inflige heridas mortales por resultados de 4+, hasta un máximo de seis heridas mortales."
+      "respuesta_referencia": "No; las seleccionadas en ese destacamento no consumen el límite general de enhancements.",
+      "categoria": "destacamento",
+      "tipo_riesgo": "numerico"
     },
     {
-      "id": "BT_04_PSYKER",
-      "pregunta_es": "¿Qué efecto tiene el voto Abhor the Witch al atacar a un Psyker?",
-      "consulta_en": "Abhor the Witch Destroy the Witch Templar Vow PSYKER Precision",
+      "id": "V100_BT_04",
+      "pregunta_es": "¿Durante cuánto tiempo conserva el Emperor’s Champion las habilidades elegidas mediante Guiding Omens?",
+      "consulta_en": "ENHANCEMENTS ENHANCEMENTS GUIDING OMENS The holy visions which fill the",
       "ambito_consulta": "predeterminado",
       "evidencias": [
         {
-          "documento": "Pdfs/eng_08-06_warhammer40000_faction_pack_black_templars-3rhveur6zi-dsptpcxpkh.pdf",
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
+          "pagina": 3,
+          "anclas": [
+            "ENHANCEMENTS GUIDING OMENS The holy visions which fill the"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Las habilidades seleccionadas al inicio de la primera ronda se mantienen hasta el fin de la batalla.",
+      "categoria": "mejora",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_BT_05",
+      "pregunta_es": "¿Qué modifica Vision of Momentous Brutality y qué representa la característica A de un arma en Core Rules?",
+      "consulta_en": "[DEVASTATING WOUNDS]. [DEVASTATING WOUNDS]. ▪Foreseen Paths of the Unholy: This unit",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
+          "pagina": 3,
+          "anclas": [
+            "[DEVASTATING WOUNDS]. ▪Foreseen Paths of the Unholy: This unit"
+          ]
+        },
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 10,
+          "anclas": [
+            "4. WEAPONS 02.04 Weapons have the following characteristics: Range"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Vision of Momentous Brutality concede +2 ataques cuerpo a cuerpo al modelo; en Core Rules A especifica cuántos dados de ataque se usan.",
+      "categoria": "multifuente",
+      "tipo_riesgo": "multifuente"
+    },
+    {
+      "id": "V100_BT_06",
+      "pregunta_es": "¿Qué provoca Augury of Retribution en los ataques enemigos y cómo se resuelve [HAZARDOUS] según Core Rules?",
+      "consulta_en": "[DEVASTATING WOUNDS]. [DEVASTATING WOUNDS]. ▪Foreseen Paths of the Unholy: This unit",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
+          "pagina": 3,
+          "anclas": [
+            "[DEVASTATING WOUNDS]. ▪Foreseen Paths of the Unholy: This unit"
+          ]
+        },
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 81,
+          "anclas": [
+            "[HAZARDOUS] 24.15 Weapons powered by unstable and dangerous energy"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Los ataques cuerpo a cuerpo que apunten al campeón obtienen [HAZARDOUS]. La regla general exige resolver las tiradas de peligro con sus consecuencias.",
+      "categoria": "multifuente",
+      "tipo_riesgo": "multifuente"
+    },
+    {
+      "id": "V100_BT_07",
+      "pregunta_es": "¿Qué penalización impone Harbinger of Judgement a un enemigo en retirada y cuándo es elegible un Fall-back Move?",
+      "consulta_en": "[DEVASTATING WOUNDS]. [DEVASTATING WOUNDS]. ▪Foreseen Paths of the Unholy: This unit",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
+          "pagina": 3,
+          "anclas": [
+            "[DEVASTATING WOUNDS]. ▪Foreseen Paths of the Unholy: This unit"
+          ]
+        },
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 33,
+          "anclas": [
+            "FALL-BACK MOVE 09.07 MAXIMUM DISTANCE: Your unit’s M characteristic."
+          ]
+        }
+      ],
+      "respuesta_referencia": "Harbinger causa D6 heridas mortales con 2+ al retirarse un enemigo no MONSTER/VEHICLE trabado; Fall-back se permite a unidades trabadas.",
+      "categoria": "multifuente",
+      "tipo_riesgo": "multifuente"
+    },
+    {
+      "id": "V100_BT_08",
+      "pregunta_es": "¿Qué tipo de modelo puede llevar Benediction of Fury?",
+      "consulta_en": "ENHANCEMENTS ENHANCEMENTS BENEDICTION OF FURY Borne through a dozen bloody",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
+          "pagina": 4,
+          "anclas": [
+            "ENHANCEMENTS BENEDICTION OF FURY Borne through a dozen bloody"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Solo un modelo CHAPLAIN.",
+      "categoria": "mejora",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_BT_09",
+      "pregunta_es": "¿Qué dos opciones ofrece Adaptable Executioner y cuántos dados extra concede [CLEAVE 1] si el objetivo único contiene 10 miniaturas?",
+      "consulta_en": "UPDATES UPDATES ARMY RULES Abhor the Witch, Destroy the Witch",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
+          "pagina": 4,
+          "anclas": [
+            "[DEVASTATING WOUNDS]. ADAPTABLE EXECUTIONER No blasphemous tyrant is safe"
+          ]
+        },
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 79,
+          "anclas": ["[CLEAVE] 24.06 With sufficient might or skill, warriors"]
+        }
+      ],
+      "respuesta_referencia": "Adaptable Executioner permite elegir [CLEAVE 1] o [PRECISION] para los ataques cuerpo a cuerpo de un modelo Execrator. Con [CLEAVE 1] y un solo objetivo de 10 miniaturas se añaden 2 dados de ataque (uno por cada cinco miniaturas).",
+      "categoria": "multifuente",
+      "tipo_riesgo": "multifuente"
+    },
+    {
+      "id": "V100_BT_10",
+      "pregunta_es": "¿Qué condiciones exige la actualización de Abhor the Witch, Destroy the Witch para repetir una tirada de carga contra PSYKER?",
+      "consulta_en": "COMPANIONS OF VEHEMENCE DETACHMENT COMPANIONS OF VEHEMENCE DETACHMENT Heresy Begets Retribution Stratagem, Target",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
+          "pagina": 5,
+          "anclas": ["UPDATES ARMY RULES Abhor the Witch, Destroy the Witch"]
+        }
+      ],
+      "respuesta_referencia": "Al declarar una carga, debe haber una unidad enemiga PSYKER a 12 pulgadas o menos. Si usa esa parte de la habilidad, la unidad puede repetir la tirada de carga, pero debe terminar el movimiento trabada con una o más de esas unidades PSYKER.",
+      "categoria": "actualizacion",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_BT_11",
+      "pregunta_es": "Según Purge and Sanctify, ¿hacia qué objetivo puede avanzar una Crusader Squad mediante surge y qué es un surge move según las reglas generales?",
+      "consulta_en": "VINDICATION TASK FORCE DETACHMENT VINDICATION TASK FORCE DETACHMENT Purge and Sanctify Detachment Rule",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
           "pagina": 5,
           "anclas": [
-            "Abhor the Witch, Destroy the Witch Templar Vow",
-            "PSYKER unit have [PRECISION]"
-          ]
-        }
-      ],
-      "respuesta_referencia": "Los ataques cuerpo a cuerpo de la unidad contra una unidad PSYKER reciben [PRECISION]."
-    },
-    {
-      "id": "SM_01_DOCTRINAS",
-      "pregunta_es": "¿En cuántas fases de mando puedo elegir una doctrina de combate con Mastered Doctrines?",
-      "consulta_en": "Mastered Doctrines up to three Command phases select combat doctrine",
-      "ambito_consulta": "predeterminado",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
-          "pagina": 2,
-          "anclas": [
-            "MASTERED DOCTRINES",
-            "At the start of up to three"
-          ]
-        }
-      ],
-      "respuesta_referencia": "Al comienzo de hasta tres fases de mando propias se puede elegir una doctrina de combate, respetando las condiciones indicadas en Mastered Doctrines."
-    },
-    {
-      "id": "SM_02_ARMADURA",
-      "pregunta_es": "¿Qué salvación y Feel No Pain concede Armour of Antoninus?",
-      "consulta_en": "Armour of Antoninus Save 2+ Feel No Pain 5+",
-      "ambito_consulta": "predeterminado",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
-          "pagina": 2,
-          "anclas": [
-            "ARMOUR OF ANTONINUS",
-            "Feel No Pain 5+"
-          ]
-        }
-      ],
-      "respuesta_referencia": "El portador tiene característica de salvación 2+ y la habilidad Feel No Pain 5+."
-    },
-    {
-      "id": "SM_03_TECHMARINE",
-      "pregunta_es": "¿Cuál es el equipamiento inicial del Techmarine on Bike?",
-      "consulta_en": "Techmarine on Bike is equipped with bolt pistol twin boltgun Omnissian power axe",
-      "ambito_consulta": "predeterminado",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
-          "pagina": 91,
-          "anclas": [
-            "Techmarine on Bike",
-            "bolt pistol; twin boltgun"
-          ]
-        }
-      ],
-      "respuesta_referencia": "El equipamiento inicial indicado es bolt pistol, twin boltgun y Omnissian power axe."
-    },
-    {
-      "id": "SM_04_CORRECCION",
-      "pregunta_es": "¿Qué modificación indica el Faction Pack de Space Marines para Suppression Strafing?",
-      "consulta_en": "Orbital Assault Force Suppression Strafing Effect change subtract 1 Battle-shock test",
-      "ambito_consulta": "predeterminado",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
-          "pagina": 1,
-          "anclas": [
-            "Suppression Strafing",
-            "subtract 1 from that test"
-          ]
-        }
-      ],
-      "respuesta_referencia": "El cambio a Suppression Strafing obliga a efectuar una prueba de Battle-shock con -1 y, si falla, la unidad queda suprimida y sufre -1 a los Hit rolls según la redacción del documento."
-    },
-    {
-      "id": "EV_01_DISPOSICION",
-      "pregunta_es": "En el Event Companion, ¿qué se registra en la lista de ejército al organizar un evento?",
-      "consulta_en": "event companion muster armies select one Force Disposition card record roster",
-      "ambito_consulta": "explicito",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
-          "pagina": 1,
-          "anclas": [
-            "MUSTER ARMIES",
-            "Force Disposition card"
-          ]
-        }
-      ],
-      "respuesta_referencia": "En los eventos, después de formar el ejército, se selecciona una carta Force Disposition disponible y se registra en la lista."
-    },
-    {
-      "id": "EV_02_LAYOUT",
-      "pregunta_es": "Según el Event Companion, ¿qué alternativas de disposición del campo de batalla existen?",
-      "consulta_en": "event companion determine layout A B C recommended layouts primary missions",
-      "ambito_consulta": "explicito",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
-          "pagina": 1,
-          "anclas": [
-            "DETERMINE A LAYOUT",
-            "labelled A, B and C"
-          ]
-        }
-      ],
-      "respuesta_referencia": "Cada combinación de misiones primarias tiene tres disposiciones recomendadas: A, B y C."
-    },
-    {
-      "id": "EV_03_PRIMER_TURNO",
-      "pregunta_es": "En el reglamento de eventos, ¿cómo se determina quién juega primero?",
-      "consulta_en": "event companion determine first turn roll off winner takes first turn",
-      "ambito_consulta": "explicito",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
-          "pagina": 2,
-          "anclas": [
-            "DETERMINE FIRST TURN",
-            "winner takes the first turn"
-          ]
-        }
-      ],
-      "respuesta_referencia": "Se hace un desempate mediante una tirada (roll off); el ganador juega primero."
-    },
-    {
-      "id": "HIST_01_SISTERS",
-      "pregunta_es": "En el Munitorum de marzo de 2025, ¿cuántos puntos tenía Battle Sisters Squad de 10 miniaturas?",
-      "consulta_en": "Munitorum 2025 Adepta Sororitas Battle Sisters Squad 10 models 105 pts",
-      "ambito_consulta": "explicito",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_warhammer40000_munitorum_field_manual_march_2025-ueydgt3lgg-pw7d5pv486.pdf",
-          "pagina": 2,
-          "anclas": [
-            "Battle Sisters Squad",
-            "10 models 105 pts"
-          ]
-        }
-      ],
-      "respuesta_referencia": "Según la tabla histórica del Munitorum de marzo de 2025, 10 Battle Sisters Squad tenían un coste de 105 puntos. No es un precio actual certificado."
-    },
-    {
-      "id": "HIST_02_ARCO",
-      "pregunta_es": "¿Cuántos puntos tenían 3 Arco-flagellants según el manual de marzo de 2025?",
-      "consulta_en": "Munitorum March 2025 Arco-flagellants 3 models 45 pts",
-      "ambito_consulta": "explicito",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_warhammer40000_munitorum_field_manual_march_2025-ueydgt3lgg-pw7d5pv486.pdf",
-          "pagina": 2,
-          "anclas": [
-            "Arco-flagellants",
-            "3 models 45 pts"
-          ]
-        }
-      ],
-      "respuesta_referencia": "Según el Munitorum histórico de marzo de 2025, 3 Arco-flagellants tenían un coste de 45 puntos. No es un precio actual certificado."
-    },
-    {
-      "id": "HIST_03_AGGRESSOR",
-      "pregunta_es": "¿Cuántos puntos costaban tres Aggressor Squad en el Munitorum 2025?",
-      "consulta_en": "Munitorum March 2025 Codex Space Marines Aggressor Squad 3 models 120 pts",
-      "ambito_consulta": "explicito",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_warhammer40000_munitorum_field_manual_march_2025-ueydgt3lgg-pw7d5pv486.pdf",
-          "pagina": 31,
-          "anclas": [
-            "Aggressor Squad",
-            "3 models 120 pts"
-          ]
-        }
-      ],
-      "respuesta_referencia": "Según el Munitorum histórico de marzo de 2025, 3 Aggressor Squad tenían un coste de 120 puntos. No es un precio actual certificado."
-    },
-    {
-      "id": "UPD_01_REPETIR",
-      "pregunta_es": "¿Qué condición establece la actualización universal para repetir una estratagema si una regla lo permite?",
-      "consulta_en": "universal update more than once per phase turn name of stratagem must be specified",
-      "ambito_consulta": "predeterminado",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf",
-          "pagina": 1,
-          "anclas": [
-            "MORE THAN ONCE PER PHASE/TURN",
-            "name of the stratagem is specified"
-          ]
-        }
-      ],
-      "respuesta_referencia": "La parte de la regla que permite volver a usar una estratagema en la misma fase solo funciona si la regla especifica el nombre de la estratagema."
-    },
-    {
-      "id": "UPD_02_REVIVIR",
-      "pregunta_es": "¿Cuántas veces se puede utilizar la estratagema que añade una unidad idéntica a una destruida?",
-      "consulta_en": "universal rules update stratagems add new units identical destroyed unit once per battle",
-      "ambito_consulta": "predeterminado",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf",
-          "pagina": 1,
-          "anclas": [
-            "STRATAGEMS THAT ADD NEW UNITS TO YOUR ARMY",
-            "once per battle"
-          ]
-        }
-      ],
-      "respuesta_referencia": "La actualización añade la restricción de que esa estratagema solo puede usarse una vez por batalla."
-    },
-    {
-      "id": "UPD_03_TRANSPORTE",
-      "pregunta_es": "Si una unidad desembarca de un transporte que movió normalmente y puede cargar, ¿qué tipo de movimiento usa?",
-      "consulta_en": "universal rules updates charge after disembarking transport normal move assault disembark move",
-      "ambito_consulta": "predeterminado",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf",
-          "pagina": 1,
-          "anclas": [
-            "MOVE TYPES FOR DISEMBARKING UNITS",
-            "assault disembark move"
-          ]
-        }
-      ],
-      "respuesta_referencia": "La unidad hace un assault disembark move (18.06), en vez del movimiento normal de desembarco, bajo la condición descrita."
-    },
-    {
-      "id": "WCW_01_REVIVIDO",
-      "pregunta_es": "Según la FAQ del mundial 2026, ¿un personaje revivido como unidad nueva conserva while leading?",
-      "consulta_en": "World Championships 2026 revived CHARACTER new unit while leading abilities still work",
-      "ambito_consulta": "explicito",
-      "evidencias": [
-        {
-          "documento": "Pdfs/wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
-          "pagina": 1,
-          "anclas": [
-            "revived CHARACTER model",
-            "A: No."
-          ]
-        }
-      ],
-      "respuesta_referencia": "La FAQ específica del campeonato mundial 2026 responde que no funcionan las habilidades «while leading» de un CHARACTER revivido como nueva unidad."
-    },
-    {
-      "id": "WCW_02_PALABRAS",
-      "pregunta_es": "En la FAQ del mundial 2026, ¿los keywords de una miniatura fight on death siguen aplicando hasta retirarla?",
-      "consulta_en": "World Championships 2026 fight on death keywords still apply removed battlefield",
-      "ambito_consulta": "explicito",
-      "evidencias": [
-        {
-          "documento": "Pdfs/wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
-          "pagina": 1,
-          "anclas": [
-            "keywords still apply",
-            "A: Yes."
-          ]
-        }
-      ],
-      "respuesta_referencia": "Sí. En la FAQ específica del campeonato 2026 los keywords de esa miniatura siguen aplicando hasta retirarla del campo de batalla."
-    },
-    {
-      "id": "WCW_03_OCULTA",
-      "pregunta_es": "Según la actualización del mundial 2026, ¿una unidad que se selecciona para disparar pero no ataca sigue oculta?",
-      "consulta_en": "World Championships 2026 select unit shoot makes no attacks still hidden",
-      "ambito_consulta": "explicito",
-      "evidencias": [
-        {
-          "documento": "Pdfs/wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
-          "pagina": 1,
-          "anclas": [
-            "unit makes no attacks",
-            "still hidden"
-          ]
-        }
-      ],
-      "respuesta_referencia": "Sí, la FAQ del campeonato 2026 indica que permanece oculta aunque no haga ataques."
-    },
-    {
-      "id": "MULTI_01_ESTRATAGEMAS",
-      "pregunta_es": "¿Cuál es el límite general para repetir una estratagema por fase y qué aclara la actualización universal sobre las excepciones?",
-      "consulta_en": "core rules same stratagem once per phase and universal rules update name specified exception",
-      "ambito_consulta": "predeterminado",
-      "evidencias": [
-        {
-          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-          "pagina": 54,
-          "anclas": [
-            "USING STRATAGEMS 15.01",
-            "cannot use the same stratagem more than once"
+            "VINDICATION TASK FORCE DETACHMENT Purge and Sanctify Detachment Rule"
           ]
         },
         {
-          "documento": "Pdfs/eng_wh40k_core&key_universal_rules_updates-lu3grocned-rphh78bl6k.pdf",
-          "pagina": 1,
-          "anclas": [
-            "MORE THAN ONCE PER PHASE/TURN",
-            "name of the stratagem is specified"
-          ]
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 70,
+          "anclas": ["SURGE MOVE 21.02 MAXIMUM DISTANCE: As stated in the"]
         }
       ],
-      "respuesta_referencia": "La regla general limita el uso de una misma estratagema a una vez por fase; la actualización universal aclara que ciertas excepciones necesitan nombrar explícitamente la estratagema."
+      "respuesta_referencia": "Purge and Sanctify permite dirigirse al objetivo más cercano en lugar de un enemigo surge target. Surge move es un tipo de movimiento sujeto a los requisitos de 21.02.",
+      "categoria": "multifuente",
+      "tipo_riesgo": "multifuente"
     },
     {
-      "id": "MULTI_02_BLACK_TEMPLARS",
-      "pregunta_es": "¿Cuándo se utiliza Slayers of Abominations y qué indican WHEN y TARGET en las reglas generales?",
-      "consulta_en": "Black Templars Slayers of Abominations when target core rules using stratagems WHEN TARGET",
+      "id": "V100_BT_12",
+      "pregunta_es": "¿Qué cambio de habilidad Core se aplica a Castellan y Crusade Ancient en el Faction Pack?",
+      "consulta_en": "DATASHEETS DATASHEETS Castellan, Crusade Ancient – Core Abilities section Remove",
       "ambito_consulta": "predeterminado",
       "evidencias": [
         {
-          "documento": "Pdfs/eng_08-06_warhammer40000_faction_pack_black_templars-3rhveur6zi-dsptpcxpkh.pdf",
-          "pagina": 2,
+          "documento": "eng_22-07_warhammer_40,000_faction_pack_black_templars-inz7wljsdy-badlygdtjm.pdf",
+          "pagina": 5,
           "anclas": [
-            "SLAYERS OF ABOMINATIONS",
-            "WHEN: Fight phase"
-          ]
-        },
-        {
-          "documento": "Pdfs/eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
-          "pagina": 54,
-          "anclas": [
-            "USING STRATAGEMS 15.01",
-            "WHEN: When it can be used"
+            "DATASHEETS Castellan, Crusade Ancient – Core Abilities section Remove"
           ]
         }
       ],
-      "respuesta_referencia": "Slayers of Abominations se usa en la fase de combate, cuando se selecciona para luchar a una Sword Brethren Squad amiga; TARGET es esa unidad. Core Rules define WHEN como el momento de uso y TARGET como las unidades a las que se puede dirigir."
+      "respuesta_referencia": "Se quita Leader y se añade Support.",
+      "categoria": "actualizacion",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_SM_01",
+      "pregunta_es": "¿Cómo mejora Oath of Macragge los ataques bajo Assault Doctrine y cómo se activa una doctrina en Blade of Ultramar?",
+      "consulta_en": "OATH OF MACRAGGE OATH OF MACRAGGE Amongst the most solemn and binding",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 2,
+          "anclas": ["OATH OF MACRAGGE Amongst the most solemn and binding"]
+        },
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 2,
+          "anclas": [
+            "DETACHMENT RULE MASTERED DOCTRINES Marneus Calgar deploys the complete"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Oath pasa a +2 A y +2 S bajo Assault Doctrine. Mastered Doctrines permite elegir una doctrina al inicio de hasta tres fases de mando, con su restricción de reutilización.",
+      "categoria": "multifuente",
+      "tipo_riesgo": "multifuente"
+    },
+    {
+      "id": "V100_SM_02",
+      "pregunta_es": "¿Puede Student of the Codex activar Tactical Doctrine solo para la unidad que lidera aunque el ejército tenga otra doctrina?",
+      "consulta_en": "STUDENT OF THE CODEX STUDENT OF THE CODEX This prodigal officer has focused",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 2,
+          "anclas": ["STUDENT OF THE CODEX This prodigal officer has focused"]
+        }
+      ],
+      "respuesta_referencia": "Sí: el portador activa Tactical Doctrine para su unidad hasta su siguiente fase de mando, sustituyendo la doctrina general.",
+      "categoria": "mejora",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_SM_03",
+      "pregunta_es": "¿Qué concede Veteran of Behemoth a las armas de disparo y qué representa [SUSTAINED HITS 1] según Core Rules?",
+      "consulta_en": "VETERAN OF BEHEMOTH VETERAN OF BEHEMOTH Having battled the Tyranid swarms since",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 2,
+          "anclas": [
+            "VETERAN OF BEHEMOTH Having battled the Tyranid swarms since"
+          ]
+        },
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 85,
+          "anclas": [
+            "[SUSTAINED HITS] 24.36 Some weapons possess a punishing rate"
+          ]
+        }
+      ],
+      "respuesta_referencia": "El enhancement otorga [SUSTAINED HITS 1] a los disparos de su unidad liderada; cada impacto crítico de esas armas genera un impacto adicional.",
+      "categoria": "multifuente",
+      "tipo_riesgo": "multifuente"
+    },
+    {
+      "id": "V100_SM_04",
+      "pregunta_es": "En Medusan Roar, ¿qué ocurre con un enemigo no MONSTER/VEHICLE a 6 pulgadas que falla battle-shock, y qué excepción hay una vez por partida?",
+      "consulta_en": "MEDUSAN ROAR (AURA) MEDUSAN ROAR (AURA) Mounted in the warrior’s gorget, this",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 4,
+          "anclas": [
+            "MEDUSAN ROAR (AURA) Mounted in the warrior’s gorget, this"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Se destruye un modelo a elección del controlador; una vez por batalla puede elegirse que se destruyan D3 modelos.",
+      "categoria": "mejora",
+      "tipo_riesgo": "numerico"
+    },
+    {
+      "id": "V100_SM_05",
+      "pregunta_es": "¿Qué bonificación da Ruthless Butchery a la tirada de impacto y qué añade si la unidad está por debajo de su fuerza inicial?",
+      "consulta_en": "RUTHLESS BUTCHERY RUTHLESS BUTCHERY HAMMER OF AVERNII – BATTLE TACTIC STRATAGEM",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 5,
+          "anclas": [
+            "RUTHLESS BUTCHERY HAMMER OF AVERNII – BATTLE TACTIC STRATAGEM"
+          ]
+        }
+      ],
+      "respuesta_referencia": "+1 al impacto para los ataques de la unidad; también +1 a herir si está por debajo de la fuerza inicial.",
+      "categoria": "estratagema",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_SM_06",
+      "pregunta_es": "¿Qué efecto tiene Dominator Beacon sobre un objetivo ya controlado cuando la unidad se aleja?",
+      "consulta_en": "DOMINATOR BEACON DOMINATOR BEACON HAMMER OF AVERNII – STRATEGIC PLOY STRATAGEM",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 5,
+          "anclas": [
+            "DOMINATOR BEACON HAMMER OF AVERNII – STRATEGIC PLOY STRATAGEM"
+          ]
+        }
+      ],
+      "respuesta_referencia": "El objetivo continúa controlado pese a no tener modelos cerca hasta que el enemigo lo controle al final de una fase.",
+      "categoria": "estratagema",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_SM_07",
+      "pregunta_es": "¿Qué reducción de daño concede Augmetic Fortitude al ser cargada una unidad elegible?",
+      "consulta_en": "AUGMETIC FORTITUDE AUGMETIC FORTITUDE HAMMER OF AVERNII – BATTLE TACTIC STRATAGEM",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 5,
+          "anclas": [
+            "AUGMETIC FORTITUDE HAMMER OF AVERNII – BATTLE TACTIC STRATAGEM"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Se resta 1 al valor de Damage de cada ataque asignado a modelos de la unidad elegida hasta el final del turno.",
+      "categoria": "estratagema",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_SM_08",
+      "pregunta_es": "¿A qué capítulo está asociado el destacamento Spearpoint Task Force?",
+      "consulta_en": "SPEARPOINT SPEARPOINT TASK FORCE When Suboden Khan rides to war,",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 6,
+          "anclas": ["SPEARPOINT TASK FORCE When Suboden Khan rides to war,"]
+        }
+      ],
+      "respuesta_referencia": "A los White Scars, con Suboden Khan y un estilo de combate rápido.",
+      "categoria": "lore_regla",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_SM_09",
+      "pregunta_es": "¿Qué ventaja recibe la unidad que lidera el portador de Stormseers’ Wisdom?",
+      "consulta_en": "STORMSEERS’ WISDOM STORMSEERS’ WISDOM The Chapter’s Librarians have made this champion",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 6,
+          "anclas": [
+            "STORMSEERS’ WISDOM The Chapter’s Librarians have made this champion"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Puede repetir las tiradas de Advance de esa unidad mientras el portador la esté liderando.",
+      "categoria": "lore_regla",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_SM_10",
+      "pregunta_es": "En Spear Thrust and Sabre Swing, ¿qué habilidades puedes elegir para ataques de melee y qué ocurre si la unidad es Mounted?",
+      "consulta_en": "SPEAR THRUST AND SABRE SWING SPEAR THRUST AND SABRE SWING SPEARPOINT TASK FORCE –",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "eng_11-02_warhammer_40000_faction_pack_space_marines-t7ypi7ib36-b5jouxnw7u.pdf",
+          "pagina": 7,
+          "anclas": ["SPEAR THRUST AND SABRE SWING SPEARPOINT TASK FORCE –"]
+        }
+      ],
+      "respuesta_referencia": "Se elige [LANCE] o [LETHAL HITS] para la unidad; si es Mounted, obtiene las dos hasta el fin de la fase.",
+      "categoria": "estratagema",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_CODEX_01",
+      "pregunta_es": "Según el Codex, ¿contra quiénes emprenden sus purgas los Black Templars?",
+      "consulta_en": "A FERVENT CHAPTER A FERVENT CHAPTER The battle-brothers of the Black Templars",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf",
+          "pagina": 9,
+          "anclas": [
+            "A FERVENT CHAPTER The battle-brothers of the Black Templars"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Contra quienes consideran enemigos del Emperador, como parte de su misión de cruzada.",
+      "categoria": "lore",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_CODEX_02",
+      "pregunta_es": "¿Qué actitud doctrinal mantienen los Black Templars hacia los psíquicos de batalla?",
+      "consulta_en": "A DETESTATION A DETESTATION OF WITCHES The Black Templars do not",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf",
+          "pagina": 10,
+          "anclas": ["A DETESTATION OF WITCHES The Black Templars do not"]
+        }
+      ],
+      "respuesta_referencia": "No mantienen un Librarius como el de otros capítulos, por su aversión doctrinal hacia los psíquicos.",
+      "categoria": "lore",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_CODEX_03",
+      "pregunta_es": "¿Qué papel tiene el Temple of Dorn a bordo del Eternal Crusader?",
+      "consulta_en": "THE ETERNAL CRUSADE THE ETERNAL CRUSADE CRUSADER RELICS The Temple of Dorn",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf",
+          "pagina": 11,
+          "anclas": ["THE ETERNAL CRUSADE CRUSADER RELICS The Temple of Dorn"]
+        }
+      ],
+      "respuesta_referencia": "Custodia reliquias de los cruzados y símbolos sagrados del capítulo.",
+      "categoria": "lore",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_CODEX_04",
+      "pregunta_es": "¿De qué capítulo de la Segunda Fundación surgieron los Black Templars?",
+      "consulta_en": "THE SECOND FOUNDING THE SECOND FOUNDING Of the newly found Chapters sired",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf",
+          "pagina": 11,
+          "anclas": ["THE SECOND FOUNDING Of the newly found Chapters sired"]
+        }
+      ],
+      "respuesta_referencia": "De las fuerzas sucesoras de los Imperial Fists, asociadas a Sigismund.",
+      "categoria": "lore",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_CODEX_05",
+      "pregunta_es": "¿Cómo responden habitualmente los Black Templars a las peticiones de ayuda contra enemigos del Imperio?",
+      "consulta_en": "A LITANY OF HATE A LITANY OF HATE Pleas for aid and salvation",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf",
+          "pagina": 15,
+          "anclas": ["A LITANY OF HATE Pleas for aid and salvation"]
+        }
+      ],
+      "respuesta_referencia": "Las consideran llamadas para llevar su campaña de purga y extender sus cruzadas.",
+      "categoria": "lore",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_CODEX_06",
+      "pregunta_es": "¿Qué se espera de los comandantes Black Templars además de habilidad marcial?",
+      "consulta_en": "COMMANDING THE CRUSADES COMMANDING THE CRUSADES Black Templars commanders are martial exemplars",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf",
+          "pagina": 21,
+          "anclas": [
+            "COMMANDING THE CRUSADES Black Templars commanders are martial exemplars"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Que sean ejemplos inspiradores capaces de dirigir a las cruzadas y motivar a sus guerreros.",
+      "categoria": "lore",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_CODEX_07",
+      "pregunta_es": "¿Qué cargo encabeza las fuerzas de una cruzada Black Templars?",
+      "consulta_en": "MARSHALS MARSHALS The Marshals who lead the Black Templars’ crusades",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf",
+          "pagina": 21,
+          "anclas": [
+            "MARSHALS The Marshals who lead the Black Templars’ crusades"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Un Marshal, responsable de dirigir la cruzada correspondiente.",
+      "categoria": "lore",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_CODEX_08",
+      "pregunta_es": "¿Qué figura de la tradición de Sigismund representan los Emperor’s Champions?",
+      "consulta_en": "THE EMPEROR’S CHAMPION THE EMPEROR’S CHAMPION The Black Templars are indoctrinated with",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf",
+          "pagina": 22,
+          "anclas": [
+            "THE EMPEROR’S CHAMPION The Black Templars are indoctrinated with"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Un guerrero singular consagrado al combate como heredero de los ideales de Sigismund.",
+      "categoria": "lore",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_CODEX_09",
+      "pregunta_es": "¿Qué funciones religiosas y de disciplina cumplen los Execrators?",
+      "consulta_en": "EXECRATORS EXECRATORS 'file battle-brothers of a crusades Reclusiam have many",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf",
+          "pagina": 23,
+          "anclas": [
+            "EXECRATORS 'file battle-brothers of a crusades Reclusiam have many"
+          ]
+        }
+      ],
+      "respuesta_referencia": "Son especialistas del Reclusiam que cumplen deberes sagrados y sostienen la devoción de la cruzada.",
+      "categoria": "lore",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_CODEX_10",
+      "pregunta_es": "¿Cómo son seleccionados los Sword Brethren para el círculo del Marshal?",
+      "consulta_en": "SWORD BRETHREN SWORD BRETHREN The greatest warriors in a crusade are",
+      "ambito_consulta": "predeterminado",
+      "evidencias": [
+        {
+          "documento": "Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf",
+          "pagina": 25,
+          "anclas": ["SWORD BRETHREN The greatest warriors in a crusade are"]
+        }
+      ],
+      "respuesta_referencia": "El Marshal escoge guerreros por hazañas excepcionales, como reconocimiento a sus servicios a la cruzada.",
+      "categoria": "lore",
+      "tipo_riesgo": "lore"
+    },
+    {
+      "id": "V100_EVENT_01",
+      "pregunta_es": "En el Event Companion, ¿se pueden descartar las cartas de misiones secundarias Fixed durante la batalla?",
+      "consulta_en": "FIXED MISSIONS FIXED MISSIONS Fixed Missions are those marked with the",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+          "pagina": 2,
+          "anclas": ["FIXED MISSIONS Fixed Missions are those marked with the"]
+        }
+      ],
+      "respuesta_referencia": "No; permanecen activas y visibles durante toda la batalla.",
+      "categoria": "evento",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_EVENT_02",
+      "pregunta_es": "Al desplegar ejércitos en un evento, ¿quién coloca la primera unidad y qué sucede al colocar una unidad TITANIC?",
+      "consulta_en": "DEPLOY ARMIES DEPLOY ARMIES Players take it in turns to set",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+          "pagina": 2,
+          "anclas": ["DEPLOY ARMIES Players take it in turns to set"]
+        }
+      ],
+      "respuesta_referencia": "Comienza el Defender; quien despliega una unidad TITANIC omite su siguiente turno de despliegue.",
+      "categoria": "evento",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_EVENT_03",
+      "pregunta_es": "¿Qué jugador empieza a resolver reglas de redespliegue tras desplegar ambos ejércitos en el Event Companion?",
+      "consulta_en": "REDEPLOY UNITS REDEPLOY UNITS Some rules let you redeploy certain units",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+          "pagina": 2,
+          "anclas": ["REDEPLOY UNITS Some rules let you redeploy certain units"]
+        }
+      ],
+      "respuesta_referencia": "Empieza el Attacker y los jugadores alternan la resolución de estas reglas.",
+      "categoria": "evento",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_EVENT_04",
+      "pregunta_es": "En el formato del Event Companion, ¿cuántas rondas completas se disputan incluso si un jugador se queda sin miniaturas?",
+      "consulta_en": "END THE BATTLE END THE BATTLE The battle ends after five battle",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+          "pagina": 2,
+          "anclas": ["END THE BATTLE The battle ends after five battle"]
+        }
+      ],
+      "respuesta_referencia": "La partida termina después de cinco rondas de batalla; se continúa jugando aunque un ejército no conserve modelos.",
+      "categoria": "evento",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_EVENT_05",
+      "pregunta_es": "Para las cartas de misión del Event Companion, ¿embarcar en un transporte cuenta como abandonar el campo de batalla?",
+      "consulta_en": "LEAVES THE BATTELEFIELD LEAVES THE BATTELEFIELD Some cards refer to a unit",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "eng_12-06_warhammer40000_event_companion-s3bfb5f9s1-ivswuij3fo.pdf",
+          "pagina": 3,
+          "anclas": ["LEAVES THE BATTELEFIELD Some cards refer to a unit"]
+        }
+      ],
+      "respuesta_referencia": "Sí; una unidad también abandona el campo cuando es destruida o retirada por una regla.",
+      "categoria": "evento",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_WCW_01",
+      "pregunta_es": "En la FAQ de WCW 2026, ¿siguen estando físicamente presentes los modelos que esperan Fight on Death?",
+      "consulta_en": "RULES UPDATES - NOVEMBER 2026 05.04.05 (revision to existing FAQ) Q: Fight On Death",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
+          "pagina": 1,
+          "anclas": ["05.04.05 (revision to existing FAQ) Q: Fight On Death"]
+        }
+      ],
+      "respuesta_referencia": "Sí, a todos los efectos de reglas, incluido alcance de habilidades, visibilidad y uso de sus propias habilidades.",
+      "categoria": "faq_torneo",
+      "tipo_riesgo": "atribucion"
+    },
+    {
+      "id": "V100_WCW_02",
+      "pregunta_es": "Según WCW 2026, ¿se puede usar una estratagema que exige dos unidades objetivo si solo tienes una elegible?",
+      "consulta_en": "RULES UPDATES - NOVEMBER 2026 15.01 Q: Can I use a stratagem that specifically",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
+          "pagina": 1,
+          "anclas": ["15.01 Q: Can I use a stratagem that specifically"]
+        }
+      ],
+      "respuesta_referencia": "No, porque exige explícitamente el número de objetivos indicado.",
+      "categoria": "faq_torneo",
+      "tipo_riesgo": "condicional"
+    },
+    {
+      "id": "V100_WCW_03",
+      "pregunta_es": "Según WCW 2026, ¿sigue beneficiando un enhancement del bodyguard a un personaje unido después de que el bodyguard sea destruido?",
+      "consulta_en": "RULES UPDATES - NOVEMBER 2026 19.04 Q: If an attached unit with a CHARACTER",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
+          "pagina": 1,
+          "anclas": ["19.04 Q: If an attached unit with a CHARACTER"]
+        }
+      ],
+      "respuesta_referencia": "No; cuando se destruye el bodyguard se pierde ese beneficio para el CHARACTER.",
+      "categoria": "faq_torneo",
+      "tipo_riesgo": "temporal"
+    },
+    {
+      "id": "V100_WCW_04",
+      "pregunta_es": "Según WCW 2026, ¿qué unidad conserva una habilidad while leading tras dividirse una unidad adjunta y cómo se gestionan keywords mixtas en Core Rules?",
+      "consulta_en": "RULES UPDATES - NOVEMBER 2026 19.04 Q: If I attach a CHARACTER model to",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
+          "pagina": 1,
+          "anclas": ["19.04 Q: If I attach a CHARACTER model to"]
+        },
+        {
+          "documento": "eng_01-06_warhammer40k_new40k_core_rules-was6fbu1ix-hfewhmxyiy.pdf",
+          "pagina": 87,
+          "anclas": ["MIXED KEYWORDS IN UNITS Some units can contain models"]
+        }
+      ],
+      "respuesta_referencia": "Solo la nueva unidad con el personaje conserva esas habilidades. Core Rules establece que la unidad mixta reúne keywords, pero sus modelos no adquieren las de otros modelos.",
+      "categoria": "multifuente",
+      "tipo_riesgo": "multifuente"
+    },
+    {
+      "id": "V100_WCW_05",
+      "pregunta_es": "Según WCW 2026, ¿sigue activo un upgrade enhancement de un líder si muere su portador?",
+      "consulta_en": "Rules 21.01 Q: If I have given an upgrade enhancement",
+      "ambito_consulta": "explicito",
+      "evidencias": [
+        {
+          "documento": "wcw2026_40k_update-z28qslftvl-ooradhsjdb.pdf",
+          "pagina": 2,
+          "anclas": ["21.01 Q: If I have given an upgrade enhancement"]
+        }
+      ],
+      "respuesta_referencia": "No; la unidad no mantiene el beneficio cuando el portador ha sido destruido.",
+      "categoria": "faq_torneo",
+      "tipo_riesgo": "condicional"
     }
   ]
 }
-

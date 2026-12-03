@@ -1,65 +1,83 @@
-
 # ==========================================
-# PYTHON
+# PYTHON: CACHE, BUILD Y COBERTURA
 # ==========================================
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.hypothesis/
+.tox/
 .coverage
+.coverage.*
 htmlcov/
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
 
 # ==========================================
-# ENTORNOS VIRTUALES
+# ENTORNOS Y CACHES DE DEPENDENCIAS
 # ==========================================
 .venv/
 .venv-rag/
 venv/
 env/
-
-# Python 3.14 y caché de uv
 .python_rag/
 .uv_cache_rag/
+.uv_cache/
 
 # ==========================================
-# CLAVES Y VARIABLES PRIVADAS
+# SECRETOS / CONFIGURACION LOCAL
 # ==========================================
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
 
 # ==========================================
-# CHROMADB Y MODELOS LOCALES
+# RAG: BASES VECTORIALES Y PESOS LOCALES
 # ==========================================
 Backend/.chroma_rag/
 Backend/.cache_rag/
+Backend/.cache_reranker/
+Backend/.cache_huggingface/
 
 # ==========================================
-# RESULTADOS GENERADOS POR EL RAG
+# RAG: DATOS Y REPORTES REGENERABLES
+# El banco fuente permanece en Backend/evaluacion/BancoPreguntasRAG.json
 # ==========================================
-Backend/preprocesos/*.json
+Backend/preprocesos/
 Backend/evaluacion/PlantillaRevisionRAG.json
 
 # ==========================================
-# DOCUMENTOS PDF ORIGINALES
+# BASES DE DATOS Y REGISTROS LOCALES
 # ==========================================
-Data/Pdfs.zip
-Data/DocumentosNonecesarios/
+*.sqlite
+*.sqlite3
+*.sqlite-shm
+*.sqlite-wal
+*.db
+*.db-shm
+*.db-wal
+*.log
+logs/
 
 # ==========================================
-# ARCHIVOS DEL EDITOR Y SISTEMA
+# DOCUMENTOS LOCALES (NO PUBLICAR PDFs SIN PERMISO)
+# ==========================================
+Data/Pdfs/
+Data/DocumentosNonecesarios/
+Data/*.zip
+
+# ==========================================
+# EDITOR Y SISTEMA OPERATIVO
 # ==========================================
 .vscode/
 .idea/
 .DS_Store
+Thumbs.db
 *~
-
-# Bases vectoriales y cache local del RAG
-Backend/.chroma_rag/
-Backend/.cache_rag/
-
-# Codex demasiado grande para GitHub
-Data/Pdfs/Codex_-_Black_Templars_10th_Ed_GOOD_SCAN_OCR.pdf
