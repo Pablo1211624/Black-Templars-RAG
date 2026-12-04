@@ -1,111 +1,183 @@
-"""Selección diversificada para preguntas compuestas, sin segundo modelo.
+"""Recuperación de preguntas compuestas con k final fijo y Cross-Encoder existente.
 
-Una pregunta con dos interrogantes separados por «y qué / y cómo / y cuándo»
-se busca también por partes. Se reserva evidencia léxica de cada parte y
-el resto se rellena con la clasificación híbrida normal. No genera respuestas.
+Principios: (1) separar aspectos sin cambiar el significado de la pregunta,
+(2) buscar cada aspecto también con el híbrido completo (BM25+vector+reranker),
+(3) usar búsqueda léxica solo como respaldo cuando hay títulos/keywords exactos,
+(4) reservar cobertura por aspecto ANTES de completar las cinco fuentes.
 
-Desde AsistenteRAG se activa con --multiaspecto. No altera el índice.
+No usa un modelo nuevo, no altera ChromaDB ni introduce respuestas precocinadas.
 """
 from __future__ import annotations
 
 import re
+import unicodedata
 from typing import Any
 
 from .ConsultasMultilingue import AmpliarConsultaLexica
 
-_CORTE = re.compile(r"\s+y\s+(?=(?:qué|que|cómo|como|cuándo|cuando|cuál|cual|cuáles|cuales|dónde|donde|por\s+qué|quién|quien|cuánt[oa]s?)\b)", re.IGNORECASE)
+_CORTE = re.compile(
+    r"\s+y\s+(?=(?:qué|que|cómo|como|cuándo|cuando|cuál|cual|cuáles|cuales|"
+    r"dónde|donde|por\s+qué|quién|quien|cuánt[oa]s?)\b)", re.IGNORECASE
+)
+_ANAFORA = re.compile(r"\b(?:esa|esta|dicha)\s+habilidad\b", re.I)
+_KEYWORD = re.compile(r"\[([A-Z][A-Z0-9 _-]{2,35})\]")
+_GENERALES = re.compile(r"\b(?:core rules|reglas generales|reglamento general)\b", re.I)
+_GENERICOS = frozenset({"abilities", "datasheets", "enhancements", "wargear options",
+                         "core rules", "army rules", "unit composition", "rules updates"})
 
 
 def SepararAspectos(pregunta: str) -> list[str]:
-    """Solo divide la coordinación de dos *preguntas*, no listas de unidades."""
+    """Divide preguntas coordinadas, no enumeraciones normales."""
     if not isinstance(pregunta, str) or not pregunta.strip():
         raise ValueError('Pregunta inválida')
-    partes = [_p.strip(' ¿?\t\n') for _p in _CORTE.split(pregunta.strip())]
+    partes = [p.strip(' ¿?\t\n') for p in _CORTE.split(pregunta.strip())]
     return partes if 1 < len(partes) <= 3 and all(len(p) >= 8 for p in partes) else [pregunta.strip()]
 
 
 def ConsultaLexicaAspecto(aspecto: str) -> str:
-    """Amplía con el nombre de una sección, nunca con una respuesta precocinada."""
     lex = AmpliarConsultaLexica(aspecto)
-    texto = aspecto.casefold()
-    if ('when' in texto and 'target' in texto and
-            ('reglas generales' in texto or 'core rules' in texto)):
+    if _GENERALES.search(aspecto) and 'when' in aspecto.casefold() and 'target' in aspecto.casefold():
         lex += ' USING STRATAGEMS'
     return lex
 
 
+def _normalizar(valor: str) -> str:
+    t = ''.join(c for c in unicodedata.normalize('NFKD', valor.casefold())
+                if not unicodedata.combining(c))
+    return ' '.join(re.sub(r'[^a-z0-9]+', ' ', t).split())
+
+
+def _metadata(item: dict) -> dict:
+    return item.get('metadata', {}) if isinstance(item.get('metadata'), dict) else {}
+
+
+def _titulo(item: dict) -> str:
+    meta = _metadata(item)
+    return _normalizar(str(meta.get('seccion_candidata') or meta.get('seccion') or ''))
+
+
+def _puntuar(item: dict, aspecto: str, *, posicion: int,
+             habilidad: str = '', generales: bool = False) -> float:
+    """Pequeño bonus de precisión por encabezado; no reemplaza el reranking."""
+    meta = _metadata(item)
+    sec = _titulo(item)
+    norm = _normalizar(aspecto)
+    valor = -0.15 * posicion
+    if sec and len(sec) >= 9 and sec not in _GENERICOS:
+        # Compara títulos completos. Nunca puntuar por una palabra aislada.
+        nombre = re.sub(r' (?:upgrade|stratagem|detachment rules)\b.*$', '', sec)
+        if len(nombre) >= 9 and f' {nombre} ' in f' {norm} ':
+            valor += 30
+    if generales and meta.get('ambito') == 'reglas_generales':
+        valor += 15
+    if habilidad:
+        inicio = str(item.get('texto', '')).lstrip().upper()
+        if inicio.startswith(habilidad.upper()):
+            valor += 25
+        elif _normalizar(habilidad) in sec:
+            valor += 20
+    return valor
+
+
+def _identificar_habilidad(item: dict) -> str:
+    """Solo obtiene keywords que aparecen en la evidencia; no las infiere."""
+    texto = str(item.get('texto', ''))
+    # Una keyword de EFFECT es más fiable que otra mencionada en un ejemplo.
+    efecto = re.search(r'\bEFFECT\s*:', texto, re.I)
+    partes = [texto[efecto.start():] if efecto else '', texto]
+    for parte in partes:
+        m = _KEYWORD.search(parte)
+        if m:
+            return '[' + m.group(1) + ']'
+    return ''
+
+
+def _valida(item: dict, ambito: str, *, generales: bool = False) -> bool:
+    if not isinstance(item, dict) or not isinstance(item.get('id'), str):
+        return False
+    if not isinstance(item.get('texto'), str) or not item['texto'].strip():
+        return False
+    meta = _metadata(item)
+    if ambito == 'predeterminado' and meta.get('seleccion_predeterminada') is not True:
+        return False
+    if generales and meta.get('ambito') != 'reglas_generales':
+        return False
+    if meta.get('requiere_revision') or any(r in ('TablaPuntosNoVerificada', 'RevisionDocumentalPendiente')
+                                             for r in meta.get('riesgos_preindexacion', [])):
+        return False
+    return True
+
+
 class RecuperacionMultiaspecto:
-    """Adaptador de la interfaz buscar(consulta, ambito, k) del recuperador."""
+    """Adaptador de buscar(consulta, ambito, k), conserva el límite k."""
 
     def __init__(self, base: Any):
         if not callable(getattr(base, 'buscar', None)):
             raise ValueError('El recuperador base debe implementar buscar')
         self.base = base
 
-    def buscar(self, consulta: str, *, ambito: str = 'predeterminado', k: int = 5) -> list[dict]:
-        aspectos = SepararAspectos(consulta)
-        originales = self.base.buscar(consulta, ambito=ambito, k=k)
-        if len(aspectos) == 1 or k < len(aspectos):
-            return originales
-        # BM25 está disponible en el híbrido; no se requiere otro modelo ni otro índice.
+    def _lexicos(self, consulta: str, *, ambito: str, k: int = 40) -> list[dict]:
         lexico = getattr(self.base, 'lexico', None)
         chunks = getattr(self.base, 'chunks', None)
-        if lexico is None or not isinstance(chunks, dict):
+        if lexico is None or not callable(getattr(lexico, 'buscar', None)) or not isinstance(chunks, dict):
+            return []
+        encontrados = []
+        for ident in lexico.buscar(ConsultaLexicaAspecto(consulta), ambito=ambito, k=k):
+            c = chunks.get(ident)
+            if not isinstance(c, dict):
+                continue
+            encontrados.append({'id': ident, 'texto': c.get('texto_original_limpio', ''),
+                                'metadata': c.get('metadata', {}),
+                                'procedencia_recuperacion': 'BM25_apoyo',
+                                'procedencia_chunks': c.get('procedencia_chunks', [])})
+        return encontrados
+
+    def buscar(self, consulta: str, *, ambito: str = 'predeterminado', k: int = 5) -> list[dict]:
+        if type(k) is not int or not 1 <= k <= 20:
+            raise ValueError('k inválido')
+        originales = self.base.buscar(consulta, ambito=ambito, k=k)
+        aspectos = SepararAspectos(consulta)
+        if len(aspectos) == 1 or k < len(aspectos):
             return originales
 
-        elegidos = []
-        ids = set()
+        elegidos: list[dict] = []
+        vistos: set[str] = set()
         habilidad_anterior = ''
-        for indice, parte in enumerate(aspectos):
-            # Cuando la segunda parte dice «esa habilidad», resolver la
-            # referencia usando SOLO el fragmento recuperado en la primera.
-            # Ej.: una estratagema concede [PRECISION] y la segunda parte
-            # pregunta qué hace esa habilidad según las reglas generales.
-            anafora = bool(re.search(r'\b(?:esa|esta|dicha)\s+habilidad\b', parte, re.I))
-            consulta_lexica = ConsultaLexicaAspecto(parte)
-            if indice > 0 and anafora and habilidad_anterior:
-                consulta_lexica += ' ' + habilidad_anterior
-            candidatos = lexico.buscar(consulta_lexica, ambito=ambito, k=50)
-            preferir_generales = ('reglas generales' in parte.casefold() or 'core rules' in parte.casefold())
-            # Si se preguntó específicamente por reglas generales, reservar una
-            # fuente de ese ámbito y no cualquier estratagema de otra facción.
-            if preferir_generales:
-                candidatos = [i for i in candidatos if i in chunks and
-                              chunks[i]['metadata'].get('ambito') == 'reglas_generales']
-                if habilidad_anterior and anafora:
-                    # Preferimos la DEFINICIÓN de la keyword y no otra regla
-                    # que se limite a mencionar esa misma keyword.
-                    candidatos.sort(key=lambda i: not chunks[i]['texto_original_limpio']
-                                    .lstrip().upper().startswith(habilidad_anterior.upper()))
-            for ident in candidatos:
-                if ident not in chunks or ident in ids:
+        for indice, aspecto in enumerate(aspectos):
+            generales = bool(_GENERALES.search(aspecto))
+            anafora = indice > 0 and bool(_ANAFORA.search(aspecto))
+            consulta_parte = aspecto + (' ' + habilidad_anterior if anafora and habilidad_anterior else '')
+            # Anteriormente se elegía el primer BM25 sin Cross-Encoder.
+            # Ahora el híbrido clasifica primero la consulta PARTICULAR del aspecto.
+            limite_base = getattr(self.base, 'candidatos', k)
+            if type(limite_base) is not int or limite_base < k:
+                limite_base = k
+            especificos = self.base.buscar(consulta_parte, ambito=ambito, k=min(k, limite_base))
+            candidatos = especificos + self._lexicos(consulta_parte, ambito=ambito)
+            unicos: list[dict] = []
+            ids_locales: set[str] = set()
+            for item in candidatos:
+                if not _valida(item, ambito, generales=generales) or item['id'] in ids_locales:
                     continue
-                c = chunks[ident]
-                m = c['metadata']
-                if ambito == 'predeterminado' and m.get('seleccion_predeterminada') is not True:
-                    continue
-                if m.get('requiere_revision') or any(x in ('TablaPuntosNoVerificada', 'RevisionDocumentalPendiente')
-                                                    for x in m.get('riesgos_preindexacion', [])):
-                    continue
-                if not c.get('texto_original_limpio', '').strip():
-                    continue
-                elegido = next((x for x in originales if x['id'] == ident), None)
-                if elegido is None:
-                    elegido = {'id': ident, 'texto': c['texto_original_limpio'],
-                               'metadata': m, 'procedencia_chunks': c.get('procedencia_chunks', []),
-                               'procedencia_recuperacion': 'BM25_aspecto'}
-                elegidos.append(elegido)
-                ids.add(ident)
-                if indice == 0:
-                    # Keyword encontrada en el texto REAL, no generada por LLM.
-                    # Se usa como término de búsqueda, jamás como respuesta.
-                    match = re.search(r'\[([A-Z][A-Z0-9 _-]{2,35})\]',
-                                      c['texto_original_limpio'])
-                    if match:
-                        habilidad_anterior = '[' + match.group(1) + ']'
-                break
-        for original in originales:
-            if original['id'] not in ids:
-                elegidos.append(original)
-                ids.add(original['id'])
+                ids_locales.add(item['id'])
+                unicos.append(item)
+            # Un título coincidente o una definición de keyword debe ganar al
+            # resultado léxico general; de lo contrario se respeta el ranking.
+            orden = sorted(enumerate(unicos), key=lambda x:
+                           -_puntuar(x[1], aspecto, posicion=x[0],
+                                     habilidad=habilidad_anterior if anafora else '',
+                                     generales=generales))
+            seleccionado = next((c for _, c in orden if c['id'] not in vistos), None)
+            if seleccionado is None:
+                continue
+            vistos.add(seleccionado['id'])
+            elegidos.append(seleccionado)
+            if indice == 0:
+                habilidad_anterior = _identificar_habilidad(seleccionado)
+
+        # Mantener todas las fuentes adicionales según ranking de la pregunta original.
+        for item in originales:
+            if item['id'] not in vistos:
+                vistos.add(item['id'])
+                elegidos.append(item)
         return elegidos[:k]

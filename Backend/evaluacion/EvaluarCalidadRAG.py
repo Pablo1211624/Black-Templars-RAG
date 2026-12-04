@@ -1,15 +1,15 @@
 """Evaluador único de calidad del RAG: k=5 + Cross-Encoder + multiaspecto.
 
 Banco activo: Backend/evaluacion/BancoPreguntasRAG.json (puede ser 26/45/100 casos).
-Resultados: Backend/preprocesos/evaluacion_<huella>_k5.csv (nunca versionar).
+Resultados: Backend/preprocesos/evaluacion_<huella_banco>_v<huella_codigo>_k5.csv (no versionar).
 
 Desde Backend/:
   .venv-rag/bin/python -m evaluacion.EvaluarCalidadRAG --simular
   .venv-rag/bin/python -m evaluacion.EvaluarCalidadRAG --proyecto .. --pausa-segundos 60
   .venv-rag/bin/python -m evaluacion.EvaluarCalidadRAG --solo-resumen
 
-Cada versión del banco genera su propio CSV mediante una huella SHA-256; así, al
-reemplazar el banco no se mezclan resultados de preguntas anteriores.
+Se identifica el CSV por el banco Y por el código del backend, para evitar
+mezclar generaciones de distintas versiones al reanudar tras un cambio.
 El programa NO certifica corrección semántica por tener citas; la revisión humana
 se registra en calidad_manual (1 = correcta, completa y respaldada; 0 = fallo).
 """
@@ -35,7 +35,88 @@ CAMPOS = (
     'citas_usadas','fuentes_citadas','afirmaciones_evidencia','tokens_totales',
     'modelo','fecha_utc','calidad_manual','observaciones',
     'estrategia_citas','alertas_soporte','sospecha_silenciosa',
+    'alertas_referencia','fuentes_enviadas_ids','evidencias_referencia_ids',
+    'huella_implementacion',
 )
+CAMPOS_ANTERIORES = CAMPOS[:-4]
+ARCHIVOS_IMPLEMENTACION = (
+    'evaluacion/EvaluarCalidadRAG.py',
+    'app/Generacion/AsistenteRAG.py',
+    'app/Generacion/ClienteGroq.py',
+    'app/Recuperacion/RecuperacionMultiAspecto.py',
+    'app/Recuperacion/RecuperadorHibrido.py',
+    'app/Recuperacion/ConsultasMultilingue.py',
+    'app/Recuperacion/RerankerLocal.py',
+)
+
+
+def huella_implementacion(backend: Path, *, modelo: str = 'openai/gpt-oss-20b') -> str:
+    """Evita mezclar ejecuciones con el mismo banco y un backend distinto."""
+    h = hashlib.sha256()
+    h.update(json.dumps({'k': K, 'candidatos': CANDIDATOS, 'rerank_top': RERANK_TOP,
+                         'cross_encoder': True, 'multiaspecto': True,
+                         'modelo': modelo}, sort_keys=True).encode())
+    for rel in ARCHIVOS_IMPLEMENTACION:
+        ruta = backend / rel
+        if not ruta.is_file():
+            raise ValueError(f'No existe el archivo para identificar la versión: {ruta}')
+        h.update(rel.encode('utf-8'))
+        h.update(hashlib.sha256(ruta.read_bytes()).digest())
+    return h.hexdigest()[:12]
+
+
+def _normalizar_hitos(texto: str) -> str:
+    """Equivalencias muy limitadas; solo para alertas, no para calificar."""
+    import unicodedata
+    t = ''.join(c for c in unicodedata.normalize('NFKD', texto.casefold())
+                if not unicodedata.combining(c))
+    return t.replace('‐','-').replace('‑','-').replace('–','-')
+
+
+def alertas_comparacion_referencia(pregunta: str, referencia: str,
+                                  respuesta: str) -> list[dict]:
+    """Discrepancias para inspección humana. Nunca nota automática.
+
+    La referencia NO se incluye en el prompt del RAG; solo se consulta aquí,
+    después de generar, para no filtrar las respuestas correctas al modelo.
+    """
+    import re
+    if not respuesta or respuesta.startswith(('Los fragmentos recuperados no',
+                                               'Groq devolvió', 'La respuesta omite')):
+        return []
+    salida: list[dict] = []
+    ref, ans = _normalizar_hitos(referencia), _normalizar_hitos(respuesta)
+    # Keywords delimitadas entre corchetes: categorías precisas, muy poca
+    # ambigüedad comparadas con similitud superficial entre frases enteras.
+    habilidades_ref = set(re.findall(r'\[([a-z][a-z0-9_ -]{2,35})\]', ref))
+    ausentes = sorted(h for h in habilidades_ref if '[' + h + ']' not in ans and
+                     not re.search(r'(?<![a-z0-9])' + re.escape(h) + r'(?![a-z0-9])', ans))
+    if ausentes:
+        salida.append({'tipo': 'KeywordDeReferenciaNoMencionada', 'detalle': ', '.join(ausentes)})
+    # Etiquetas de reglas y facciones relevantes, sin capturar artículos comunes.
+    claves = ('marshal', 'chaplain', 'monster', 'vehicle', 'psyker', 'character',
+              'support', 'leader', 'fights first', 'precision', 'cleave')
+    ausencias = [k for k in claves if re.search(r'(?<![a-z0-9])'+re.escape(k)+r'(?![a-z0-9])', ref)
+                 and not re.search(r'(?<![a-z0-9])'+re.escape(k)+r'(?![a-z0-9])', ans)]
+    if ausencias:
+        salida.append({'tipo':'ConceptoDeReferenciaOmitido', 'detalle':', '.join(ausencias)})
+    # Diferencias obvias en la cantidad explícita de objetos (no comparar
+    # todos los números: páginas, dados y turnos pueden ser datos distintos).
+    patterns = ((r'\b(?:dos|2)\s+unidades\b',r'\b(?:una|1|solo una)\s+(?:sola\s+)?unidad\b'),
+                (r'\b(?:dos|2)\s+dados\b',r'\b(?:un|1)\s+dado\b'))
+    for esperado, contradicho in patterns:
+        if (re.search(esperado,ref) and re.search(contradicho,ans)
+            and not re.search(esperado,ans)):
+            salida.append({'tipo':'CantidadPosiblementeContradictoria',
+                           'detalle':'La respuesta utiliza una cantidad distinta de la referencia.'})
+            break
+    # Un dado D6 sin modificadores solo puede devolver 1..6. Cuando la respuesta
+    # asegura que el propio resultado del D6 puede ser 0, merece revisión.
+    if (re.search(r'(?<![a-z0-9])d6(?![a-z0-9])', ref + ' ' + _normalizar_hitos(pregunta))
+        and re.search(r'\b(?:0\s*,\s*1\s*,\s*2|(?:de|entre|desde)\s+0\s+(?:a|y|hasta)\s+6)\b', ans)):
+        salida.append({'tipo':'RangoDeDadoInconsistente',
+                       'detalle':'La respuesta incluye el cero en el resultado de un D6.'})
+    return salida
 
 
 def leer_csv(ruta: Path) -> list[dict]:
@@ -43,8 +124,8 @@ def leer_csv(ruta: Path) -> list[dict]:
         return []
     with ruta.open(newline='',encoding='utf-8') as f:
         lector=csv.DictReader(f)
-        if lector.fieldnames!=list(CAMPOS):
-            raise ValueError('Formato del CSV existente incompatible; haz copia, no lo sobrescribiremos')
+        if lector.fieldnames not in (list(CAMPOS), list(CAMPOS_ANTERIORES)):
+            raise ValueError('CSV incompatible; no se sobrescribirá')
         filas=list(lector)
     ids=[x['id'] for x in filas]
     if len(set(ids))!=len(ids):
@@ -93,9 +174,11 @@ def extraer_fila(caso: dict, resultado: dict) -> dict:
     alertas = resultado.get('AlertasSoporte', [])
     if not isinstance(alertas,list):
         alertas=[]
+    ref_alertas = alertas_comparacion_referencia(caso['pregunta_es'],
+                     caso.get('respuesta_referencia', ''),resultado.get('Respuesta', ''))
     # Sospecha: solo una señal para inspección. No determina por sí misma la nota.
     sospecha = (resultado.get('Estado')=='RespuestaConCitas' and
-                 (not citadas or bool(alertas)))
+                 (not citadas or bool(alertas) or bool(ref_alertas)))
     return {
         'id':caso['id'],'categoria':caso.get('categoria','una_fuente'),
         'tipo_riesgo':caso.get('tipo_riesgo','sin_clasificar'),
@@ -116,6 +199,10 @@ def extraer_fila(caso: dict, resultado: dict) -> dict:
         'estrategia_citas':str(resultado.get('EstrategiaCitas','')),
         'alertas_soporte':json.dumps(alertas,ensure_ascii=False),
         'sospecha_silenciosa':str(int(sospecha)),
+        'alertas_referencia':json.dumps(ref_alertas,ensure_ascii=False),
+        'fuentes_enviadas_ids':';'.join(f['id'] for f in fuentes),
+        'evidencias_referencia_ids':json.dumps([sorted(g) for g in grupos],ensure_ascii=False),
+        'huella_implementacion':'',
     }
 
 
@@ -139,6 +226,9 @@ def resumen(filas: list[dict], total_banco: int) -> None:
             key = f"{x['estado']}:{x.get('motivo') or 'sin_motivo'}"
             errores_por_motivo[key] = errores_por_motivo.get(key,0)+1
     print(f'Sospechosas pese a tener citas: {sospechosos}/{total}; desglose de rechazos: {errores_por_motivo}')
+    if 'alertas_referencia' in (filas[0] if filas else {}):
+        discrep = sum(bool(json.loads(r.get('alertas_referencia') or '[]')) for r in filas)
+        print(f'Con discrepancias respecto a la referencia (avisos, no notas): {discrep}/{total}')
     for riesgo in sorted({r.get('tipo_riesgo','') for r in filas}):
         subset = [r for r in filas if r.get('tipo_riesgo','') == riesgo]
         con_citas = sum(r['estado']=='RespuestaConCitas' for r in subset)
@@ -159,13 +249,13 @@ def main():
     p.add_argument('--proyecto',type=Path,default=Path('..'))
     p.add_argument('--banco',type=Path,default=Path('evaluacion/BancoPreguntasRAG.json'))
     p.add_argument('--vista',type=Path,default=Path('preprocesos/VistaRecuperacionRAG.json'))
-    p.add_argument('--salida',type=Path,default=None, help='Sobrescribir la ruta automática del CSV; recomendable solo para informes históricos')
+    p.add_argument('--salida',type=Path,default=None, help='Ruta CSV explícita; los históricos solo se consultan con --solo-resumen')
     p.add_argument('--pausa-segundos',type=float,default=60)
     p.add_argument('--simular',action='store_true')
     p.add_argument('--solo-resumen',action='store_true')
     p.add_argument('--limite',type=int,default=0,help='Número de preguntas a ejecutar (0=todas)')
     a=p.parse_args()
-    if not 15<=a.pausa_segundos<=3600:
+    if not 60<=a.pausa_segundos<=3600:
         p.error('La pausa debe estar entre 60 y 3600 segundos')
     if a.limite < 0:
         p.error('--limite no puede ser negativo')
@@ -181,14 +271,20 @@ def main():
     if a.limite > total_banco:
         p.error(f'--limite no puede superar las {total_banco} preguntas del banco')
     huella=hashlib.sha256(datos_banco).hexdigest()[:12]
+    version=huella_implementacion(Path(__file__).resolve().parents[1],
+                                   modelo=os.environ.get('GROQ_MODEL') or 'openai/gpt-oss-20b')
     ruta=(a.salida.expanduser().resolve() if a.salida is not None
-          else Path('preprocesos') / f'evaluacion_{huella}_k5.csv')
+          else Path('preprocesos') / f'evaluacion_{huella}_v{version}_k5.csv')
     ruta=ruta.resolve()
     filas=leer_csv(ruta)
     if a.solo_resumen:
         print(f'CSV: {ruta}')
         resumen(filas,total_banco)
         return
+    if filas and 'huella_implementacion' not in filas[0]:
+        raise ValueError('CSV histórico: solo lectura. Ejecuta sin --salida para un nuevo archivo versionado.')
+    if filas and any(r.get('huella_implementacion') != version for r in filas):
+        raise ValueError('El CSV contiene resultados de otra versión del código; no mezclar.')
     vista,casos=cargar_casos(banco_ruta,a.vista.expanduser().resolve())
     ids={c['id'] for c in casos}
     if any(r['id'] not in ids for r in filas):
@@ -239,6 +335,7 @@ def main():
             print('No se contabilizó como fallo de calidad. Repite el comando tras resolver el límite/API.')
             raise SystemExit(1) from None
         fila=extraer_fila(c,resultado)
+        fila['huella_implementacion']=version
         filas.append(fila)
         guardar_csv(ruta,filas)
         ultima=time.time()
