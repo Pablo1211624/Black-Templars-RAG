@@ -181,3 +181,47 @@ class RecuperacionMultiaspecto:
                 vistos.add(item['id'])
                 elegidos.append(item)
         return elegidos[:k]
+
+
+    def buscar_con_plan(self, consulta: str, *, plan: dict,
+                        ambito: str = 'predeterminado', k: int = 5) -> list[dict]:
+        """Busca consulta original + alternativas seguras sin superar k final.
+
+        El plan puede provenir del mismo Groq, pero NO tiene autoridad sobre
+        las fuentes. Se filtra con los metadatos originales y se reranquea
+        mediante el recuperador existente. Las búsquedas originales prevalecen
+        cuando el plan no aporta resultados.
+        """
+        if type(k) is not int or not 1 <= k <= 20:
+            raise ValueError('k inválido')
+        if not isinstance(plan, dict) or plan.get('pregunta_original') != consulta:
+            raise ValueError('Plan inválido o de otra pregunta')
+        aspectos = plan.get('aspectos')
+        if not isinstance(aspectos, list) or not 1 <= len(aspectos) <= 3:
+            raise ValueError('Aspectos del plan inválidos')
+        base = self.buscar(consulta, ambito=ambito, k=k)
+        if plan.get('origen') != 'groq':
+            return base
+        # Máximo seis búsquedas extra en preguntas complejas; no se amplía k.
+        seleccionados, vistos = [], set()
+        for aspecto in aspectos:
+            if not isinstance(aspecto, dict) or not isinstance(aspecto.get('consulta'), str):
+                continue
+            consultas = [aspecto['consulta']] + list(aspecto.get('alternativas', []))[:1]
+            candidatos = []
+            for pregunta_parte in consultas:
+                if not isinstance(pregunta_parte, str) or not pregunta_parte.strip():
+                    continue
+                candidatos.extend(self.base.buscar(pregunta_parte, ambito=ambito, k=min(k, getattr(self.base, "candidatos", k))))
+            for item in candidatos:
+                if _valida(item, ambito) and item['id'] not in vistos:
+                    # Garantiza cobertura mínima de cada parte, sin imponer un
+                    # título aislado sobre la calidad del Cross-Encoder.
+                    seleccionados.append(item)
+                    vistos.add(item['id'])
+                    break
+        for item in base:
+            if item['id'] not in vistos:
+                seleccionados.append(item)
+                vistos.add(item['id'])
+        return seleccionados[:k]

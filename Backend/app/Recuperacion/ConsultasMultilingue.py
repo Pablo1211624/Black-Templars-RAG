@@ -33,13 +33,18 @@ _EQUIVALENCIAS: dict[str, str] = {
     'destacamento': 'detachment', 'destacamentos': 'detachment',
     'estratagema': 'stratagem', 'estratagemas': 'stratagem',
     'voto': 'vow', 'votos': 'vow',
-    'objetivo': 'objective', 'objetivos': 'objective',
+    'objetivo': 'objective target', 'objetivos': 'objective target',
     'puntos': 'points', 'puntaje': 'points',
     'ataque': 'attack', 'ataques': 'attacks',
     'fuerza': 'strength', 'salvacion': 'save',
     'herida': 'wound', 'heridas': 'wounds',
     'mortal': 'mortal', 'mortales': 'mortal',
-    'combate': 'fight', 'pelea': 'fight',
+    'combate': 'fight melee', 'pelea': 'fight',
+    'arma': 'weapon', 'armas': 'weapons',
+    'escoger': 'select', 'escoge': 'select', 'seleccionar': 'select',
+    'selecciona': 'select', 'elegir': 'select',
+    'caracteristica': 'characteristic', 'caracteristicas': 'characteristic',
+    'trabada': 'engaged', 'trabadas': 'engaged', 'trabado': 'engaged', 'trabados': 'engaged',
     'disparo': 'shooting', 'disparos': 'shooting', 'disparar': 'shoot',
     'carga': 'charge', 'cargas': 'charge', 'cargar': 'charge',
     'movimiento': 'movement', 'mover': 'move',
@@ -51,7 +56,7 @@ _EQUIVALENCIAS: dict[str, str] = {
     'psiquico': 'psyker', 'psiquicos': 'psyker',
     'repetir': 're-roll', 'repeticion': 're-roll',
     'tirada': 'roll', 'tiradas': 'roll',
-    'enemigo': 'enemy', 'enemigos': 'enemy',
+    'enemigo': 'enemy', 'enemigos': 'enemy', 'enemiga': 'enemy', 'enemigas': 'enemy',
     'amigo': 'friendly', 'aliado': 'friendly',
     'capellan': 'chaplain', 'capellanes': 'chaplain',
 }
@@ -64,6 +69,7 @@ _MARCADORES_ES = {
     'estratagemas', 'unidades', 'heridas', 'como', 'cuales', 'que',
     'maximo', 'permitidos', 'enemigos', 'turnos', 'movimiento', 'disparo',
     'cuándo', 'donde', 'tengo', 'podria', 'puntos', 'destacamento',
+    'arma', 'armas', 'escoger', 'seleccionar', 'caracteristica',
 }
 
 
@@ -86,12 +92,34 @@ def AmpliarConsultaLexica(consulta: str) -> str:
         return consulta
 
     contexto_ejercito = bool(set(palabras) & {'ejercito', 'ejercitos', 'lista'})
+    # 'Objetivo' en español puede ser un marcador de misión (objective) o
+    # una unidad seleccionada como blanco (target). El contexto decide.
+    contexto_blanco = bool(set(palabras) & {
+        'arma', 'armas', 'ataque', 'ataques', 'seleccionar', 'escoger',
+        'disparo', 'disparos', 'disparar', 'atacar',
+    })
+    contexto_marcador = bool(set(palabras) & {
+        'marcador', 'marcadores', 'capturar', 'control', 'controlar',
+        'puntuar', 'puntuacion',
+    })
     traducidas: list[str] = []
     for p in palabras:
         if p in ('tener', 'llevar'):
             traducidas.append('include' if contexto_ejercito else 'have')
+        elif p in ('objetivo', 'objetivos'):
+            if contexto_blanco and not contexto_marcador:
+                traducidas.append('target')
+            elif contexto_marcador and not contexto_blanco:
+                traducidas.append('objective')
+            else:
+                traducidas.extend(('objective', 'target'))
         elif p in _EQUIVALENCIAS:
             traducidas.extend(_EQUIVALENCIAS[p].split())
+    # Característica A (Attacks): traducción del concepto técnico, no del número.
+    # Es aplicable a cualquier pregunta sobre el perfil A=1, A=2, etc.
+    if re.search(r'(?<![\w])a\s*=\s*\d+\b', consulta, re.I) and \
+            set(palabras) & {'arma', 'armas', 'combate', 'ataque', 'ataques'}:
+        traducidas.append('characteristic')
     if not traducidas:
         return consulta
     return consulta + ' ' + ' '.join(traducidas)

@@ -29,7 +29,7 @@ import time
 K = 5
 CANDIDATOS = 50
 RERANK_TOP = 30
-CAMPOS = (
+CAMPOS_BASE = (
     'id','categoria','tipo_riesgo','pregunta','ambito','respuesta_referencia','estado','motivo',
     'respuesta_rag','fuentes_enviadas','evidencia_en_fuentes','evidencia_citada',
     'citas_usadas','fuentes_citadas','afirmaciones_evidencia','tokens_totales',
@@ -38,7 +38,8 @@ CAMPOS = (
     'alertas_referencia','fuentes_enviadas_ids','evidencias_referencia_ids',
     'huella_implementacion',
 )
-CAMPOS_ANTERIORES = CAMPOS[:-4]
+CAMPOS = CAMPOS_BASE + ('auditoria_semantica', 'respuesta_candidata', 'tokens_adicionales')
+CAMPOS_ANTERIORES = CAMPOS_BASE[:-4]
 ARCHIVOS_IMPLEMENTACION = (
     'evaluacion/EvaluarCalidadRAG.py',
     'app/Generacion/AsistenteRAG.py',
@@ -47,6 +48,10 @@ ARCHIVOS_IMPLEMENTACION = (
     'app/Recuperacion/RecuperadorHibrido.py',
     'app/Recuperacion/ConsultasMultilingue.py',
     'app/Recuperacion/RerankerLocal.py',
+)
+ARCHIVOS_IMPLEMENTACION_OPCIONALES = (
+    'app/Recuperacion/PlanificadorSemantico.py',
+    'app/Generacion/VerificadorSemantico.py',
 )
 
 
@@ -62,6 +67,10 @@ def huella_implementacion(backend: Path, *, modelo: str = 'openai/gpt-oss-20b') 
             raise ValueError(f'No existe el archivo para identificar la versión: {ruta}')
         h.update(rel.encode('utf-8'))
         h.update(hashlib.sha256(ruta.read_bytes()).digest())
+    for rel in ARCHIVOS_IMPLEMENTACION_OPCIONALES:
+        ruta = backend / rel
+        h.update(rel.encode('utf-8'))
+        h.update(hashlib.sha256(ruta.read_bytes()).digest() if ruta.is_file() else b'ausente')
     return h.hexdigest()[:12]
 
 
@@ -124,7 +133,7 @@ def leer_csv(ruta: Path) -> list[dict]:
         return []
     with ruta.open(newline='',encoding='utf-8') as f:
         lector=csv.DictReader(f)
-        if lector.fieldnames not in (list(CAMPOS), list(CAMPOS_ANTERIORES)):
+        if lector.fieldnames not in (list(CAMPOS), list(CAMPOS_BASE), list(CAMPOS_ANTERIORES)):
             raise ValueError('CSV incompatible; no se sobrescribirá')
         filas=list(lector)
     ids=[x['id'] for x in filas]
@@ -175,10 +184,12 @@ def extraer_fila(caso: dict, resultado: dict) -> dict:
     if not isinstance(alertas,list):
         alertas=[]
     ref_alertas = alertas_comparacion_referencia(caso['pregunta_es'],
-                     caso.get('respuesta_referencia', ''),resultado.get('Respuesta', ''))
+                     caso.get('respuesta_referencia', ''),
+                     resultado.get('RespuestaCandidata') or resultado.get('Respuesta', ''))
     # Sospecha: solo una señal para inspección. No determina por sí misma la nota.
-    sospecha = (resultado.get('Estado')=='RespuestaConCitas' and
-                 (not citadas or bool(alertas) or bool(ref_alertas)))
+    sospecha = (resultado.get('Estado')=='RespuestaRequiereRevision' or
+                 (resultado.get('Estado')=='RespuestaConCitas' and
+                  (not citadas or bool(alertas) or bool(ref_alertas))))
     return {
         'id':caso['id'],'categoria':caso.get('categoria','una_fuente'),
         'tipo_riesgo':caso.get('tipo_riesgo','sin_clasificar'),
@@ -192,7 +203,8 @@ def extraer_fila(caso: dict, resultado: dict) -> dict:
         'citas_usadas':';'.join(sorted(citas)),
         'fuentes_citadas':json.dumps(usadas,ensure_ascii=False),
         'afirmaciones_evidencia':json.dumps(resultado.get('AfirmacionesConEvidencia',[]),ensure_ascii=False),
-        'tokens_totales':str((resultado.get('UsoTokens') or {}).get('total_tokens','')),
+        'tokens_totales':str(sum((resultado.get(key) or {}).get('total_tokens', 0)
+                                  for key in ('UsoTokens', 'UsoTokensPlanificador', 'UsoTokensAuditoria'))),
         'modelo':resultado.get('Modelo',''),
         'fecha_utc':datetime.now(timezone.utc).isoformat(),
         'calidad_manual':'','observaciones':'',
@@ -203,6 +215,10 @@ def extraer_fila(caso: dict, resultado: dict) -> dict:
         'fuentes_enviadas_ids':';'.join(f['id'] for f in fuentes),
         'evidencias_referencia_ids':json.dumps([sorted(g) for g in grupos],ensure_ascii=False),
         'huella_implementacion':'',
+        'auditoria_semantica': json.dumps(resultado.get('AuditoriaSemantica', {}), ensure_ascii=False),
+        'respuesta_candidata': resultado.get('RespuestaCandidata', ''),
+        'tokens_adicionales': str(sum((resultado.get(key) or {}).get('total_tokens', 0)
+                                     for key in ('UsoTokensPlanificador', 'UsoTokensAuditoria'))),
     }
 
 
@@ -254,6 +270,8 @@ def main():
     p.add_argument('--simular',action='store_true')
     p.add_argument('--solo-resumen',action='store_true')
     p.add_argument('--limite',type=int,default=0,help='Número de preguntas a ejecutar (0=todas)')
+    p.add_argument('--planificador-modelo', action='store_true', help='Solo en preguntas complejas: una llamada extra a Groq')
+    p.add_argument('--auditoria-semantica', choices=('no','auto','siempre'), default='auto', help='Segunda lectura semántica: solo casos de riesgo por defecto')
     a=p.parse_args()
     if not 60<=a.pausa_segundos<=3600:
         p.error('La pausa debe estar entre 60 y 3600 segundos')
@@ -272,7 +290,8 @@ def main():
         p.error(f'--limite no puede superar las {total_banco} preguntas del banco')
     huella=hashlib.sha256(datos_banco).hexdigest()[:12]
     version=huella_implementacion(Path(__file__).resolve().parents[1],
-                                   modelo=os.environ.get('GROQ_MODEL') or 'openai/gpt-oss-20b')
+                                   modelo=(os.environ.get('GROQ_MODEL') or 'openai/gpt-oss-20b')
+                                          + f'|plan={a.planificador_modelo}|audit={a.auditoria_semantica}')
     ruta=(a.salida.expanduser().resolve() if a.salida is not None
           else Path('preprocesos') / f'evaluacion_{huella}_v{version}_k5.csv')
     ruta=ruta.resolve()
@@ -296,6 +315,7 @@ def main():
     if a.simular:
         for n,c in enumerate(plan,1):
             print(f'{n:03}. {c["id"]:19} {c.get("tipo_riesgo",c.get("categoria","")):20} {"HECHA" if c["id"] in hechos else "PENDIENTE"}')
+        print(f'Configuración: planificador_modelo={a.planificador_modelo}; auditoria_semantica={a.auditoria_semantica}')
         print('SIMULACIÓN: banco validado; Groq NO llamado, modelos NO cargados.')
         return
     if not pendientes:
@@ -326,7 +346,9 @@ def main():
         print(f'[{numero}/{len(pendientes)}] {c["id"]} · k={K}',flush=True)
         try:
             resultado=ResponderPregunta(c['pregunta_es'],buscador=buscador,cliente=cliente,
-                                         ambito=c['ambito_consulta'],k=K)
+                                         ambito=c['ambito_consulta'],k=K,
+                                         usar_planificador_modelo=a.planificador_modelo,
+                                         auditoria_semantica=a.auditoria_semantica)
         except KeyboardInterrupt:
             print('Interrumpido. Las filas anteriores quedan guardadas.')
             return
