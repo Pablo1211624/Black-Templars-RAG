@@ -66,11 +66,14 @@ def test_cobertura_de_titulo_no_se_convierte_en_rechazo_automatico():
     # La respuesta existe para auditoría, pero no se considera semánticamente certificada.
 
 
-def test_alerta_multiaspecto_es_indicio_no_prueba():
-    fuentes = [{'cita':'F1','id':'a','seccion':'','ambito':'reglas_de_faccion'}]
-    a = AlertasCoberturaPregunta('¿Qué concede la regla y cómo funciona esa habilidad?',
-                                 fuentes,['F1'],'Otorga una habilidad. [F1]')
-    assert any(x['tipo'] == 'CoberturaMultiaspectoPorRevisar' for x in a)
+def test_una_fuente_puede_cubrir_dos_aspectos_sin_falsa_alerta():
+    fuentes = [{'cita':'F1','id':'a','seccion':'STEEL FONT','ambito':'reglas_de_faccion'}]
+    respuesta = ('En la fase de mando devuelve un modelo Bodyguard destruido. '
+                 'El portador debe ser un Terminator de Adeptus Astartes. [F1]')
+    a = AlertasCoberturaPregunta(
+        '¿Qué recupera Steel Font en tu fase de mando y qué requisito tiene el portador?',
+        fuentes, ['F1'], respuesta)
+    assert not any(x['tipo'] == 'CoberturaMultiaspectoPorRevisar' for x in a)
 
 
 def test_busqueda_de_aspectos_aprovecha_hibrido_por_parte_y_prefiere_definicion():

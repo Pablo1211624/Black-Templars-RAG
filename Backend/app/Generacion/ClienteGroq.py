@@ -22,6 +22,38 @@ class ErrorGroq(RuntimeError):
     """Error con mensaje seguro, sin exponer credenciales ni el contenido enviado."""
 
 
+def _diagnosticar_429(ex: HTTPError) -> str:
+    """Diagnóstico seguro: la razón solo se afirma si Groq la comunica.
+
+    Los encabezados x-ratelimit-limit-tokens y remaining-tokens corresponden
+    a TPM (minuto), no a TPD (día). `retry-after` indica segundos de espera.
+    """
+    import re
+    try:
+        bruto = ex.read(2048)
+        obj = json.loads(bruto.decode('utf-8', errors='replace'))
+        mensaje = obj.get('error', {}).get('message', '')
+        if not isinstance(mensaje, str):
+            mensaje = ''
+    except (ValueError, TypeError, AttributeError, OSError):
+        mensaje = ''
+    m = mensaje.casefold()
+    if re.search(r'tokens?\s+per\s+day|tokens?\s*/\s*day|\btpd\b', m):
+        causa = 'cuota de tokens por día alcanzada.'
+    elif re.search(r'tokens?\s+per\s+minute|tokens?\s*/\s*minute|\btpm\b', m):
+        causa = 'límite de tokens por minuto alcanzado.'
+    elif re.search(r'requests?\s+per\s+day|requests?\s*/\s*day|\brpd\b', m):
+        causa = 'límite de solicitudes por día alcanzado.'
+    elif re.search(r'requests?\s+per\s+minute|requests?\s*/\s*minute|\brpm\b', m):
+        causa = 'límite de solicitudes por minuto alcanzado.'
+    else:
+        causa = 'límite del proveedor alcanzado; no se puede determinar si es diario o por minuto.'
+    espera = ex.headers.get('Retry-After', '') if ex.headers is not None else ''
+    if re.fullmatch(r'\d{1,7}(?:\.\d{1,3})?', str(espera).strip()):
+        causa += f' Retry-After: {espera} segundos.'
+    return causa
+
+
 class ClienteGroq:
     def __init__(self, *, modelo: str | None = None, api_key: str | None = None,
                  timeout: int = 40, transporte: Callable[[dict], dict] | None = None):
@@ -58,7 +90,12 @@ class ClienteGroq:
                 return json.loads(bruto.decode('utf-8'))
         except HTTPError as ex:
             if ex.code == 429:
-                raise ErrorGroq('Groq devolvió HTTP 429: límite de uso alcanzado. No hay reintentos automáticos.') from None
+                # 429 puede significar tokens/solicitudes por MINUTO o por DÍA.
+                # No asumir reinicio diario: usar únicamente lo comunicado
+                # por Groq, sin exponer la solicitud, la clave ni el error bruto.
+                detalle = _diagnosticar_429(ex)
+                raise ErrorGroq('Groq devolvió HTTP 429: ' + detalle +
+                                ' No hay reintentos automáticos.') from None
             if ex.code in (401, 403):
                 raise ErrorGroq(f'Groq devolvió HTTP {ex.code}: verifica tu clave y permisos.') from None
             raise ErrorGroq(f'Groq devolvió HTTP {ex.code}.') from None
@@ -107,7 +144,19 @@ class ClienteGroq:
                 raise ValueError('Contenido vacío o campos inválidos')
         except (TypeError, KeyError, IndexError, ValueError):
             raise ErrorGroq('Groq no devolvió una respuesta textual utilizable.') from None
+        uso_limpio = {k: uso[k] for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')
+                      if type(uso.get(k)) is int and uso[k] >= 0}
+        # Groq informa los aciertos de caché en usage.prompt_tokens_details.
+        # Antes se perdían al filtrar usage y el evaluador contaba toda la
+        # entrada como sujeta a los límites, incluso la caché real.
+        detalle = uso.get('prompt_tokens_details')
+        if isinstance(detalle, dict):
+            cache = detalle.get('cached_tokens')
+            if type(cache) is int and cache >= 0:
+                entrada = uso_limpio.get('prompt_tokens')
+                total = uso_limpio.get('total_tokens')
+                if (entrada is None or cache <= entrada) and (total is None or cache <= total):
+                    uso_limpio['prompt_tokens_details'] = {'cached_tokens': cache}
         return {'texto': texto.strip(), 'modelo': str(modelo_respuesta),
-                'uso': {k: uso[k] for k in ('prompt_tokens', 'completion_tokens', 'total_tokens')
-                        if type(uso.get(k)) is int and uso[k] >= 0},
+                'uso': uso_limpio,
                 'finalizacion': alternativa.get('finish_reason')}

@@ -108,6 +108,15 @@ def _valida(item: dict, ambito: str, *, generales: bool = False) -> bool:
     return True
 
 
+
+def _titulo_mencionado(consulta: str, item: dict) -> bool:
+    """Match full named rule, not incidental short words in a neighboring page."""
+    nombre = _titulo(item)
+    nombre = re.sub(r' (?:upgrade|stratagem|detachment rules)$', '', nombre)
+    if len(nombre) < 12 or len(nombre.split()) < 2 or nombre in _GENERICOS:
+        return False
+    return f' {nombre} ' in f' {_normalizar(consulta)} '
+
 class RecuperacionMultiaspecto:
     """Adaptador de buscar(consulta, ambito, k), conserva el límite k."""
 
@@ -132,13 +141,50 @@ class RecuperacionMultiaspecto:
                                 'procedencia_chunks': c.get('procedencia_chunks', [])})
         return encontrados
 
+    def _rescatar_titulo(self, consulta: str, originales: list[dict],
+                        *, ambito: str, k: int) -> list[dict]:
+        """Rescue a named rule from the in-memory corpus metadata only.
+
+        Never invent a source or bypass scope/document review. At most one
+        matching title is promoted, keeping the hybrid ranking for the rest.
+        Costs no Groq tokens and adds no persisted index.
+        """
+        chunks = getattr(self.base, 'chunks', None)
+        if not isinstance(chunks, dict) or not chunks:
+            return originales[:k]
+        matches = []
+        for ident, chunk in chunks.items():
+            if not isinstance(chunk, dict):
+                continue
+            item = {'id': ident, 'texto': chunk.get('texto_original_limpio', ''),
+                    'metadata': chunk.get('metadata', {})}
+            if _valida(item, ambito) and _titulo_mencionado(consulta, item):
+                matches.append(item)
+        if not matches:
+            return originales[:k]
+        originales_por_id = {x['id']: x for x in originales}
+        # Prefer ranked candidates when they already contain the named rule.
+        candidatos = [originales_por_id.get(x['id'], x) for x in matches]
+        candidatos.sort(key=lambda x: (
+            x['id'] not in originales_por_id,
+            -len(_titulo(x)), x['id']))
+        mejor = candidatos[0]
+        return [mejor] + [x for x in originales if x['id'] != mejor['id']][:k-1]
+
     def buscar(self, consulta: str, *, ambito: str = 'predeterminado', k: int = 5) -> list[dict]:
         if type(k) is not int or not 1 <= k <= 20:
             raise ValueError('k inválido')
         originales = self.base.buscar(consulta, ambito=ambito, k=k)
+        # Respaldo únicamente ante vacío real del recuperador híbrido.
+        # Un fallo de recall no tiene por qué producir SinEvidencia si BM25
+        # ya dispone de fragmentos válidos de la misma consulta. No se fuerza
+        # una fuente de otro ámbito ni se cambia el índice persistido.
+        if not originales:
+            originales = [item for item in self._lexicos(consulta, ambito=ambito, k=max(10, k))
+                          if _valida(item, ambito)][:k]
         aspectos = SepararAspectos(consulta)
         if len(aspectos) == 1 or k < len(aspectos):
-            return originales
+            return self._rescatar_titulo(consulta, originales, ambito=ambito, k=k)
 
         elegidos: list[dict] = []
         vistos: set[str] = set()
@@ -180,8 +226,7 @@ class RecuperacionMultiaspecto:
             if item['id'] not in vistos:
                 vistos.add(item['id'])
                 elegidos.append(item)
-        return elegidos[:k]
-
+        return self._rescatar_titulo(consulta, elegidos[:k], ambito=ambito, k=k)
 
     def buscar_con_plan(self, consulta: str, *, plan: dict,
                         ambito: str = 'predeterminado', k: int = 5) -> list[dict]:
